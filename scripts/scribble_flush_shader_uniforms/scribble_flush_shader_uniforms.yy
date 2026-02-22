@@ -6,7 +6,7 @@
   "name":"scribble_flush_shader_uniforms",
   "parent":{
     "name":"Miscellaneous",
-    "path":"folders/Scripts/Scribble/Miscellaneous.yy",
+    "path":"folders/Scripts/Template/Scribble/Miscellaneous.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

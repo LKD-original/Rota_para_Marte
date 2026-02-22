@@ -1,5 +1,5 @@
 //Espera o alvo existir para agir
-alvo = oCamera;
+alvo = oCameraTemplate;
 //Me tornando persistente
 persistent = true;
 //As sequences de saída e entrada

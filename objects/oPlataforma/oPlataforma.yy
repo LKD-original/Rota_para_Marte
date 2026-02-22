@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Level Design",
-    "path":"folders/Objects/Level Design.yy",
+    "path":"folders/Template/Objects/Level Design.yy",
   },
   "parentObjectId":null,
   "persistent":false,

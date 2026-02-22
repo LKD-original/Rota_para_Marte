@@ -10,8 +10,8 @@
   "name":"oGUI",
   "overriddenProperties":[],
   "parent":{
-    "name":"Interface",
-    "path":"folders/Objects/Interface.yy",
+    "name":"Objects",
+    "path":"folders/Objects.yy",
   },
   "parentObjectId":null,
   "persistent":true,

@@ -1,0 +1,1 @@
+if (estado != "morte") other.dano();

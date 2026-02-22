@@ -1,19 +1,19 @@
 Básico
 
 1 - Jogador
-	1.1 - Criar o objeto jogador
-		1.1.1 - Fazer jogador se mover
-		1.1.2 - Impedir o jogador de sair da tela
-	1.2 - Criar inimigo
-		1.2.1 - Fazer inimigo ter maquina de estados
-		1.2.2 - Fazer inimigo ter vidas
-		1.2.3 - Fazer inimigo se destruir ao ficar sem vida
-	1.3 - Criar sistema de tiro
-		1.3.1 - Criar objeto bala
-		1.3.2 - Fazer objeto bala ter velocidade
-		1.3.3 - Fazer objeto bala se destruir ao sair da tela
-		1.3.4 - Fazer objeto bala reduzir vida do inimigo e se destruir
-	1.4 - Fazer sistema de vida
-		1.4.1 - Fazer jogador tomar dano ao colidir com inimigo
-		1.4.2 - Fazer jogador ter invencibilidade
-		1.4.3 - Fazer jogador se destruir ao perder
+	1.1 - Criar o objeto jogador--------------------------------------------X22/02/26
+		1.1.1 - Fazer jogador se mover--------------------------------------X22/02/26
+		1.1.2 - Impedir o jogador de sair da tela---------------------------X22/02/26
+	1.2 - Criar inimigo-----------------------------------------------------X22/02/26
+		1.2.1 - Fazer inimigo ter maquina de estados------------------------X22/02/26
+		1.2.2 - Fazer inimigo ter vidas-------------------------------------X22/02/26
+		1.2.3 - Fazer inimigo se destruir ao ficar sem vida-----------------X22/02/26
+	1.3 - Criar sistema de tiro---------------------------------------------X22/02/26
+		1.3.1 - Criar objeto bala-------------------------------------------X22/02/26
+		1.3.2 - Fazer objeto bala ter velocidade----------------------------X22/02/26
+		1.3.3 - Fazer objeto bala se destruir ao sair da tela---------------X22/02/26
+		1.3.4 - Fazer objeto bala reduzir vida do inimigo e se destruir-----X22/02/26
+	1.4 - Fazer sistema de vida---------------------------------------------X22/02/26
+		1.4.1 - Fazer jogador tomar dano ao colidir com inimigo-------------X22/02/26
+		1.4.2 - Fazer jogador ter invencibilidade---------------------------X22/02/26
+		1.4.3 - Fazer jogador se destruir ao perder-------------------------X22/02/26

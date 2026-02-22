@@ -46,7 +46,7 @@
   "origin":4,
   "parent":{
     "name":"Interface",
-    "path":"folders/Sprites/Interface.yy",
+    "path":"folders/Template/Sprites/Interface.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

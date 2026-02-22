@@ -6,7 +6,7 @@
   "name":"scribble_font_set_style_family",
   "parent":{
     "name":"Fonts",
-    "path":"folders/Scripts/Scribble/Fonts.yy",
+    "path":"folders/Scripts/Template/Scribble/Fonts.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

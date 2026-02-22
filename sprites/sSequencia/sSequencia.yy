@@ -26,7 +26,7 @@
   "origin":0,
   "parent":{
     "name":"Auxiliares",
-    "path":"folders/Sprites/Auxiliares.yy",
+    "path":"folders/Template/Sprites/Auxiliares.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -27,3 +27,12 @@ if (menu_room_atual > -1)
 	menu_sel_acao();
 };
 #endregion
+//Criando uma câmera
+if (!instance_exists( oCamera))
+{
+	x = room_width / 2;
+	y = room_height / 2;
+	var _cam = instance_create_layer( x, y, layer, oCamera);
+	_cam.alvo = id;
+};
+texto_adm();

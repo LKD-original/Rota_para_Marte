@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"cAuxiliares",
   "parent":{
-    "name":"Scripts",
-    "path":"folders/Scripts.yy",
+    "name":"Template",
+    "path":"folders/Scripts/Template.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

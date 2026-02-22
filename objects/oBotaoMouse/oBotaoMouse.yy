@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Interface",
-    "path":"folders/Objects/Interface.yy",
+    "path":"folders/Template/Objects/Interface.yy",
   },
   "parentObjectId":null,
   "persistent":false,

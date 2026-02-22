@@ -26,7 +26,7 @@
   "origin":7,
   "parent":{
     "name":"Level Design",
-    "path":"folders/Sprites/Level Design.yy",
+    "path":"folders/Template/Sprites/Level Design.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

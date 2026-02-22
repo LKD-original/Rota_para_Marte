@@ -6,7 +6,7 @@
   "name":"scribble_flush_everything",
   "parent":{
     "name":"Miscellaneous",
-    "path":"folders/Scripts/Scribble/Miscellaneous.yy",
+    "path":"folders/Scripts/Template/Scribble/Miscellaneous.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

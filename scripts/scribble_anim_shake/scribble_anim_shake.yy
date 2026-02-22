@@ -6,7 +6,7 @@
   "name":"scribble_anim_shake",
   "parent":{
     "name":"Animation",
-    "path":"folders/Scripts/Scribble/Animation.yy",
+    "path":"folders/Scripts/Template/Scribble/Animation.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -1,12 +1,14 @@
 Básico
 
-1 - Criar objeto nave
-	1.1 - Fazer nave andar para direita em grid
-	1.2 - Fazer nave parar ao colidir com objeto evento
-		1.2.1 - Fazer objeto evento ter um tempo para se destruir
-		1.2.2 - Fazer nave voltar a andar após destruição de evento
+1 - Criar objeto nave-------------------------------------------------X22/02/26
+	1.1 - Fazer nave andar para direita em grid-----------------------X22/02/26
+	1.2 - Fazer nave parar ao colidir com objeto evento---------------X22/02/26
+		1.2.1 - Fazer objeto evento ter um tempo para se destruir-----X22/02/26
+		1.2.2 - Fazer nave voltar a andar após destruição de evento---X22/02/26
+	1.3 - Fazer nave procurar evento mais próximo---------------------X22/02/26
+		1.3.1 - Fazer nave ir para o evento mais próximo--------------X22/02/26
 2 - Criar objeto evento
-	2.1 - Fazer o evento desenhar uma caixa de texto
+	2.1 - Fazer o evento desenhar uma caixa de texto------------------X22/02/26
 	2.2 - Escrever na caixa de texto
-	2.3 - Fazer caixa de texto ter 1 ou 2 botões
+	2.3 - Fazer caixa de texto ter 1 ou 2 botões----------------------X22/02/26
 	2.4 - Fazer evento se destruir ao pressionar um botão

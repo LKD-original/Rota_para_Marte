@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Auxiliares",
-    "path":"folders/Objects/Auxiliares.yy",
+    "path":"folders/Template/Objects/Auxiliares.yy",
   },
   "parentObjectId":null,
   "persistent":false,
