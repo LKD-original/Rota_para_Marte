@@ -1,0 +1,7 @@
+Básico
+
+1 - Criar script para os tripulantes
+	1.1 - Criar array com tripulantes da nave
+	1.2 - Criar array com satisfação dos tripulantes
+	1.3 - Criar array com powerup dos tripulantes
+2 - Criar método para criação de tripulantes

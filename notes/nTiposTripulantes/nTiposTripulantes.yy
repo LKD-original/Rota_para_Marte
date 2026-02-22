@@ -1,0 +1,11 @@
+{
+  "$GMNotes":"v1",
+  "%Name":"nTiposTripulantes",
+  "name":"nTiposTripulantes",
+  "parent":{
+    "name":"Listas",
+    "path":"folders/Notes/Listas.yy",
+  },
+  "resourceType":"GMNotes",
+  "resourceVersion":"2.0",
+}

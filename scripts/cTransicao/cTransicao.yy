@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"cTransicao",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"cTransicao",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

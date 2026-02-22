@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"cScreenshake",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"cScreenshake",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
