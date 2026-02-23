@@ -63,6 +63,7 @@
   "name":"Entre_Terras",
   "resources":[
     {"id":{"name":"fTexto","path":"fonts/fTexto/fTexto.yy",},},
+    {"id":{"name":"fTextoTeste","path":"fonts/fTextoTeste/fTextoTeste.yy",},},
     {"id":{"name":"scribble_fallback_font","path":"fonts/scribble_fallback_font/scribble_fallback_font.yy",},},
     {"id":{"name":"nNavegacao","path":"notes/nNavegacao/nNavegacao.yy",},},
     {"id":{"name":"nNavinha","path":"notes/nNavinha/nNavinha.yy",},},
@@ -81,6 +82,7 @@
     {"id":{"name":"oNaveNavegacao","path":"objects/oNaveNavegacao/oNaveNavegacao.yy",},},
     {"id":{"name":"oPlataforma","path":"objects/oPlataforma/oPlataforma.yy",},},
     {"id":{"name":"oScreenShake","path":"objects/oScreenShake/oScreenShake.yy",},},
+    {"id":{"name":"oTexto","path":"objects/oTexto/oTexto.yy",},},
     {"id":{"name":"oTopDown","path":"objects/oTopDown/oTopDown.yy",},},
     {"id":{"name":"oTransicao","path":"objects/oTransicao/oTransicao.yy",},},
     {"id":{"name":"rNavegacao","path":"rooms/rNavegacao/rNavegacao.yy",},},

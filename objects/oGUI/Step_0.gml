@@ -35,4 +35,3 @@ if (!instance_exists( oCamera))
 	var _cam = instance_create_layer( x, y, layer, oCamera);
 	_cam.alvo = id;
 };
-texto_adm();

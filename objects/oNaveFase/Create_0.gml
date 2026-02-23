@@ -4,10 +4,10 @@ estado = "normal";//Determina o estado do objeto
 colisores = [oColisaoFase];//Com quem o objeto colide
 #region Movimento livre
 
-deslizar = false;//Determina se aplica aceleração e desaceleração
-acel_pdr = .5;//Aceleração original
+deslizar = true;//Determina se aplica aceleração e desaceleração
+acel_pdr = 1;//Aceleração original
 acel = acel_pdr;//Valor em porcentagem
-desacel_pdr = .25;//Desaceleração original
+desacel_pdr = .3;//Desaceleração original
 desacel = desacel_pdr;//Valor em porcentagem
 
 #endregion
