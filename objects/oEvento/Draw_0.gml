@@ -1,3 +1,7 @@
+draw_self();//DEBUG
+if (!tem_texto) exit;
+var _index = clamp( texto_atual, 0, array_length( textos) - 1),
+	_opcao_unica_check = array_length(textos[_index]) <= 2;//Para evitar erros na criação das caixas de texto
 #region Desenhando as caixas
 //SE FOR ALTERAR, LEMBRE-SE DAS VARIÁVEIS NO CREATE
 var _w = room_width,//Largura da gui
@@ -30,7 +34,7 @@ var _w = room_width,//Largura da gui
 //Desenhando a caixa de texto
 draw_sprite_stretched( sTexto, 0, _caixa_texto_x, _caixa_texto_y, _caixa_texto_w, _caixa_texto_h);
 //Desenhando os botões de opções
-if (!opcao_unica)
+if (!_opcao_unica_check)
 {
 	draw_sprite_stretched( sTexto, opcao_image[0],  _opcao_a_x, _opcao_a_y, _opcao_a_w, _opcao_a_h);//Botão A
 	draw_sprite_stretched( sTexto, opcao_image[1], _opcao_b_x, _opcao_b_y, _opcao_b_w,_opcao_b_h);//Botão B
@@ -47,7 +51,7 @@ _txt.starting_format( "fTextoTeste", c_white);
 _txt.wrap( _caixa_texto_w - _txt_marg);
 _txt.draw( _x + _txt_marg, _y + _txt_marg, maquina_de_escrever);
 //Desenhando 1 ou 2 textos
-if (opcao_unica)
+if (_opcao_unica_check)
 {
 	//Opção única
 	var _txt_u = scribble( textos[texto_atual][1]);
@@ -59,13 +63,13 @@ if (opcao_unica)
 else
 {
 	//Opção A
-	var _txt_a = scribble( textos[0][1]);
+	var _txt_a = scribble( textos[texto_atual][1]);
 	_txt_a.starting_format( "fTextoTeste", c_white);
 	_txt_a.align( fa_center, fa_middle);
 	_txt_a.wrap( _opcao_a_w - _txt_marg);
 	_txt_a.draw( _opcao_a_x + _opcao_a_w / 2, _opcao_a_y + _opcao_a_h / 2);
 	//Opção B
-	var _txt_b = scribble( textos[0][2]);
+	var _txt_b = scribble( textos[texto_atual][2]);
 	_txt_b.starting_format( "fTextoTeste", c_white);
 	_txt_b.align( fa_center, fa_middle);
 	_txt_b.wrap( _opcao_b_w - _txt_marg);

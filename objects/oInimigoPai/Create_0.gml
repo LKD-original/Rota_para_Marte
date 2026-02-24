@@ -1,3 +1,4 @@
+array_push( global.informacao, [object_get_name(object_index), x, y]);
 diagonal = true;
 movimento = "livre";//livre;grid;
 estado = "";//Determina o estado do objeto
@@ -157,14 +158,15 @@ maquina_de_estados = function()
 			};
 		break;
 		case "morte":
-			//Parando
-			velh = 0;
-			velv = 0;
-			image_alpha -= .01;
-			if (image_alpha <= .1) instance_destroy();
+			estado_morte();
 		break;
 	};
 };
+estado_morte = function()
+{
+	image_alpha -= .1;
+	if (image_alpha <= .1) instance_destroy();
+};
 //Posicionando o jogador no grid
-x = floor(x / grid) * grid;
-y = floor(y / grid) * grid;
+//x = floor(x / grid) * grid;
+//y = floor(y / grid) * grid;

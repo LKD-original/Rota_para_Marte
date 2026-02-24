@@ -20,8 +20,9 @@ v_grid = 0;
 x_grid = (x div grid) * grid;
 y_grid = (y div grid) * grid;
 #endregion
-colisao_simples_cria( 4);//Criando as variáveis de movimento
+colisao_simples_cria(2);//Criando as variáveis de movimento
 os_controles();//Criando os controles
+alvo = oEvento;//Quem a nave vai perseguir
 maquina_de_estados = function()
 {
 	switch( estado)
@@ -34,9 +35,9 @@ maquina_de_estados = function()
 				_v = 0,
 				_dir = point_direction( 0, 0, _h, _v);
 			//Procurando objeto evento
-			if (instance_exists( oEvento))
+			if (instance_exists( alvo))
 			{
-				var _alvo = instance_nearest( x, y, oEvento),//Pegando o evento mais próximo
+				var _alvo = instance_nearest( x, y, alvo),//Pegando o evento mais próximo
 					_dist_x = _alvo.x - x,//Definindo o lado que tenho que ir
 					_dist_y = _alvo.y - y;//Definindo o lado que tenho que ir
 				//Zerando o lado caso a distância seja menor que um grid
@@ -46,7 +47,7 @@ maquina_de_estados = function()
 				_v = sign(_dist_y);
 				_dir = point_direction( 0, 0, _h, _v);
 				//Parando a nave ao colidir com um evento
-				if (place_meeting( x, y, oEvento)) 
+				if (place_meeting( x, y, alvo)) 
 				{
 					_h = 0;
 					_v = 0;

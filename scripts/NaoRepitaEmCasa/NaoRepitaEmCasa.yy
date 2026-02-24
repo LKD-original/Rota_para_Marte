@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"NaoRepitaEmCasa",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"NaoRepitaEmCasa",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":3,
   "parent":{
-    "name":"Fase",
-    "path":"folders/Sprites/Fase.yy",
+    "name":"Aliados",
+    "path":"folders/Sprites/Fase/Aliados.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

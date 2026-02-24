@@ -17,3 +17,8 @@ Básico
 		1.4.1 - Fazer jogador tomar dano ao colidir com inimigo-------------X22/02/26
 		1.4.2 - Fazer jogador ter invencibilidade---------------------------X22/02/26
 		1.4.3 - Fazer jogador se destruir ao perder-------------------------X22/02/26
+2 - Inimigos
+	2.1 - Criar meteoro
+	2.2 - Criar gerador de fases
+		2.3 - Fazer ele gerar uma leva de objetos a cada tempo
+		2.4 - Fazer ele ter modos de geração
