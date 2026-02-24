@@ -7,7 +7,7 @@ colisores = [oColisao];//Com quem o objeto colide
 deslizar = false;//Determina se aplica aceleração e desaceleração
 acel_pdr = .5;//Aceleração original
 acel = acel_pdr;//Valor em porcentagem
-desacel_pdr = .25;//Desaceleração original
+desacel_pdr = .5;//Desaceleração original
 desacel = desacel_pdr;//Valor em porcentagem
 
 #endregion

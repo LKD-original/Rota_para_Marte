@@ -12,8 +12,8 @@
     "path":"folders/Objects/Fase/Inimigos/Meteoros.yy",
   },
   "parentObjectId":{
-    "name":"oInimigoPai",
-    "path":"objects/oInimigoPai/oInimigoPai.yy",
+    "name":"oMeteoritoM",
+    "path":"objects/oMeteoritoM/oMeteoritoM.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sMeteoritoP",
-    "path":"sprites/sMeteoritoP/sMeteoritoP.yy",
+    "name":"sMeteoritoG",
+    "path":"sprites/sMeteoritoG/sMeteoritoG.yy",
   },
   "spriteMaskId":null,
   "visible":true,

@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sMeteoritoP",
-    "path":"sprites/sMeteoritoP/sMeteoritoP.yy",
+    "name":"sMeteoritoM",
+    "path":"sprites/sMeteoritoM/sMeteoritoM.yy",
   },
   "spriteMaskId":null,
   "visible":true,
