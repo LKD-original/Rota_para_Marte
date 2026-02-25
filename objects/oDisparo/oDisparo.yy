@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sDisparo",
-    "path":"sprites/sDisparo/sDisparo.yy",
+    "name":"sNaveTiro",
+    "path":"sprites/sNaveTiro/sNaveTiro.yy",
   },
   "spriteMaskId":null,
   "visible":true,

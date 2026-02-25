@@ -1,13 +1,13 @@
 diagonal = true;
 movimento = "livre";//livre;grid;
 estado = "normal";//Determina o estado do objeto
-colisores = [oColisaoFase];//Com quem o objeto colide
+colisores = [oColisaoNave];//Com quem o objeto colide
 #region Movimento livre
 
 deslizar = true;//Determina se aplica aceleração e desaceleração
 acel_pdr = 1;//Aceleração original
 acel = acel_pdr;//Valor em porcentagem
-desacel_pdr = .3;//Desaceleração original
+desacel_pdr = .5;//Desaceleração original
 desacel = desacel_pdr;//Valor em porcentagem
 
 #endregion
@@ -28,38 +28,114 @@ tiro_cadencia = 0;
 tiro_adm = function()
 {
 	os_controles()
+	tiro_y_pos =  sprite_get_bbox_top( sNaveParada);
+	tiro_cadencia--;
 	if (c_confirmar and tiro_cadencia <= 0)
 	{
-		var _tiro = instance_create_layer( x, y, layer, oDisparo);
+		var _tiro = instance_create_layer( x, y - tiro_y_pos, layer, oDisparo);
 		_tiro.direction = 90;
 		_tiro.image_angle = 90;
 		_tiro.speed = 16;
 		tiro_cadencia = tiro_cadencia_max;//Resetando o timer
 	};
-	tiro_cadencia--;
 };
 #endregion
 #region Sistema de dano
-vida_max = 3;//Máximo de vida
+vida_max = 4;//Máximo de vida
 vida = vida_max;
 inv_temp_max = FPS;
 inv_temp = 0;
 dano = function()//Dando dano na nave
 {
-	if (inv_temp <= 0)
+	if (estado != "morte")
 	{
-		vida--;
-		inv_temp = inv_temp_max;
-		if (vida <= 0)
+		if (inv_temp <= 0)
 		{
-			estado = "morte";
-			inv_temp = 0;
+			fx_screenshake( 8);
+			vida--;
+			inv_temp = inv_temp_max;
+			if (vida <= 0)
+			{
+				fx_screenshake( 32);
+				estado = "morte";
+				inv_temp = 0;
+			};
 		};
 	};
 };
 vida_adm = function()
 {
 	if (inv_temp > 0) inv_temp--;
+};
+#endregion
+#region Sistema de sprites
+enum ID_SPRITE//Facilitar o acesso
+{
+	nave_para,
+	nave_move,
+	canhao
+};
+sprites_totais = [ sNaveParada, sNaveMovendo, sNaveCanhao];//Todos os sprites
+sprites_frame = array_create( array_length( sprites_totais), 0);//Frame dos sprites
+///@method sprite_anima( sprite para animar[use o ID], o que fazer com o sprite no fim);
+sprite_anima = function( _sprite, _fim = 0)//Anima os sprites
+{
+	sprites_frame[_sprite] += sprite_get_speed( sprites_totais[_sprite]) / FPS;
+	if (sprites_frame[_sprite] >= sprite_get_number( sprites_totais[_sprite])) 
+	{
+		_fim = clamp( _fim, 0, 1);
+		switch( _fim)
+		{
+			case 0: sprites_frame[_sprite] = 0; break;
+			case 1: sprites_frame[_sprite] = sprite_get_number( sprites_totais[_sprite]) - 1; break;
+		};
+	};
+};
+sprite_nave = ID_SPRITE.nave_para;//Define o sprite atual da nave
+ang_nave = 0;//Efeito de giro da nava
+ang_nave_morte = choose( -1, 1) * (random(1) + 1);//Lado que a nave vai girar na morte;
+sprite_alpha = 1;//Alfa do sprite
+sprite_adm = function()//Método para a criação de sprites independentes
+{
+	#region Definindo o sprite da nave
+	//Animação do sprite
+	sprite_nave = ID_SPRITE.nave_para; 
+	if ((c_cima or c_baixo or c_esquerda or c_direita) and estado != "morte") sprite_nave = ID_SPRITE.nave_move; 
+	sprite_anima( sprite_nave);
+	//Ângulo do sprite
+	if (estado != "morte")
+	{
+		var _ang_alvo = (c_esquerda - c_direita) * 5;
+		if (_ang_alvo > ang_nave) ang_nave++;
+		else if (_ang_alvo < ang_nave) ang_nave--;
+	}
+	else
+	{
+		ang_nave += ang_nave_morte;
+	};
+	#endregion
+	#region Sprite do canhão
+	if (tiro_cadencia > 0)
+	{
+		if (estado == "morte") sprite_anima( ID_SPRITE.canhao , 1);
+		else sprite_anima( ID_SPRITE.canhao , 0);
+	};
+	
+	#endregion
+	#region Dano
+		if (estado != "morte") sprite_alpha = 1;
+		else sprite_alpha -= .005;//Morrendo
+		if (inv_temp > 0) sprite_alpha = abs(sin(current_time/100)) + .2; //Dano
+	#endregion
+	if (estado == "morte")
+	{
+		image_xscale -= .005;
+		image_yscale -= .005;
+		depth = 350;
+	};
+	sprite_alpha = clamp( sprite_alpha, 0, 1);
+	image_xscale = clamp( image_xscale, 0, 1);
+	image_yscale = clamp( image_yscale, 0, 1);
 };
 #endregion
 maquina_de_estados = function()
@@ -193,9 +269,11 @@ maquina_de_estados = function()
 			vida_adm();
 		break;
 		case "morte":
+			velh = lerp( velh, 0, .1);
 			//Parando
-			velh = 0;
-			velv = 0;
+			velv = lerp(velv, 3, .3);
+			//Desativando as colisões
+			colisores = [];
 		break;
 	};
 };

@@ -1,0 +1,1 @@
+global.lados = [];//Os lados da fase, respectivamente esquerda e direita

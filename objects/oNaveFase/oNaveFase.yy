@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sNaveFase",
-    "path":"sprites/sNaveFase/sNaveFase.yy",
+    "name":"sNaveParada",
+    "path":"sprites/sNaveParada/sNaveParada.yy",
   },
   "spriteMaskId":null,
   "visible":true,
