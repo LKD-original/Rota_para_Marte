@@ -31,6 +31,9 @@ texto_atual = 0;//Define em qual texto estou
 maquina_de_escrever = scribble_typist().in( 1, 2);
 #endregion
 numa_opcao = 0;//Determina em qual opção está o mouse(0 --- nenhum, 1 --- botão A, 2 --- botão B)
+ativacao_max = FPS/8;
+ativacao = 0;
+ativado = 0;//Determina qual botão foi ativado
 acao_a = function()//O que o botão A ou ÚNICO fazem
 {
 };
@@ -57,7 +60,8 @@ texto_adm = function()
 			opcao_image[0] = 1;//Aplicando o image de decisão
 			numa_opcao = 1;
 		};
-		
+		//Mudando o sprite se o botão foi escolhido
+		if (ativado) opcao_image[0] = 2;
 	}
 	else
 	{
@@ -69,6 +73,8 @@ texto_adm = function()
 			opcao_image[0] = 1;//Aplicando o image de decisão
 			numa_opcao = 1;
 		};
+		//Mudando o sprite se o botão foi escolhido
+		if (ativado == 1) opcao_image[0] = 2;
 		//Opção B
 		opcao_image[1] = 0;//Resetando o image
 		if ((_mouse_x >= opcao_b[0] and _mouse_x <= opcao_b[2]) and
@@ -78,20 +84,34 @@ texto_adm = function()
 			opcao_image[1] = 1;//Aplicando o image de decisão
 			numa_opcao = 2;
 		};
-		
+		//Mudando o sprite se o botão foi escolhido
+		if (ativado == 2) opcao_image[1] = 2;
 	};
 	if (numa_opcao != 0)//Se estou em algum botão
 	{
-		if (c_confirmar_solto)
+		if (c_confirmar_solto and !ativado)
+		{
+			ativado = numa_opcao;//Apertei um botão
+			ativacao = ativacao_max;
+		};
+	};
+	//Fazendo a ação
+	if (ativado)
+	{
+		if (ativacao <= 0)//Agindo
 		{
 			switch(numa_opcao)//Ação personalizada
-		{
-			case 1: acao_a() break;
-			case 2: acao_b() break;
-		};
+			{
+				case 1: acao_a() break;
+				case 2: acao_b() break;
+			};
 			//Me destruindo se já passei de todas as opções
 			if (array_length( textos) <= texto_atual) instance_destroy();
 		};
+		ativacao--;
 	};
 };
+#endregion
+#region Sistema de estação
+tem_estacao = false;//Determina quando desenhar a estação
 #endregion

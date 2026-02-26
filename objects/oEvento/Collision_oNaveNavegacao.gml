@@ -6,6 +6,13 @@ if (other.velh == 0 and other.velv == 0)
 	}
 	else
 	{
-		tem_texto = true;
+		if (estacao)
+		{
+			tem_estacao = true;
+		}
+		else
+		{
+			tem_texto = true;
+		};
 	};
 };

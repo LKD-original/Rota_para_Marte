@@ -3,7 +3,7 @@ if (int <= 0)
 {
 	int = int_max;
 	adm_de_geracao();
-	gera_inimigo();
+	//gera_inimigo();
 	//teste++;
 };
 int--;

@@ -20,9 +20,10 @@ v_grid = 0;
 x_grid = (x div grid) * grid;
 y_grid = (y div grid) * grid;
 #endregion
-colisao_simples_cria(2);//Criando as variáveis de movimento
+colisao_simples_cria(1);//Criando as variáveis de movimento
 os_controles();//Criando os controles
 alvo = oEvento;//Quem a nave vai perseguir
+nave_ang = 0;//Direção atual da nave
 maquina_de_estados = function()
 {
 	switch( estado)
@@ -168,6 +169,12 @@ maquina_de_estados = function()
 					velv = 0;
 				};
 			};
+			#region Sprite
+			var	_ang_alvo = point_direction( 0, 0, velh, velv),
+				_ang_dif = angle_difference( _ang_alvo, nave_ang);
+			if (velh == 0 and velv == 0) _ang_dif = 0;
+			nave_ang += _ang_dif * .2;
+			#endregion
 		break;
 	};
 };

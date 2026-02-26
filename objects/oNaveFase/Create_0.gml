@@ -93,7 +93,7 @@ sprite_anima = function( _sprite, _fim = 0)//Anima os sprites
 };
 sprite_nave = ID_SPRITE.nave_para;//Define o sprite atual da nave
 ang_nave = 0;//Efeito de giro da nava
-ang_nave_morte = choose( -1, 1) * (random(1) + 1);//Lado que a nave vai girar na morte;
+ang_nave_morte = choose( -1, 1) * (random(1) + 2);//Lado que a nave vai girar na morte;
 sprite_alpha = 1;//Alfa do sprite
 sprite_adm = function()//Método para a criação de sprites independentes
 {
@@ -105,9 +105,10 @@ sprite_adm = function()//Método para a criação de sprites independentes
 	//Ângulo do sprite
 	if (estado != "morte")
 	{
-		var _ang_alvo = (c_esquerda - c_direita) * 5;
-		if (_ang_alvo > ang_nave) ang_nave++;
-		else if (_ang_alvo < ang_nave) ang_nave--;
+		var _ang_alvo = (c_esquerda - c_direita) * 10,
+			_ang_dif = angle_difference( _ang_alvo, ang_nave);//Menor caminho para o ângulo alvo
+			ang_nave += _ang_dif * .25;
+			if (abs( ang_nave) < .1) ang_nave = 0;
 	}
 	else
 	{
@@ -122,20 +123,28 @@ sprite_adm = function()//Método para a criação de sprites independentes
 	};
 	
 	#endregion
-	#region Dano
-		if (estado != "morte") sprite_alpha = 1;
-		else sprite_alpha -= .005;//Morrendo
+	#region Alfa do sprite
+		if (estado != "morte") 
+		{
+			sprite_alpha = 1;
+		}
+		else 
+		{
+			sprite_alpha -= .005;//Morrendo
+			sprite_alpha = clamp( sprite_alpha, 0, 1);
+		};
 		if (inv_temp > 0) sprite_alpha = abs(sin(current_time/100)) + .2; //Dano
 	#endregion
-	if (estado == "morte")
+	if (estado == "morte")//Efeito de queda
 	{
-		image_xscale -= .005;
-		image_yscale -= .005;
-		depth = 350;
+		//Simulando uma queda
+		image_xscale -= .003;
+		image_yscale -= .003;
+		image_xscale = clamp( image_xscale, 0, 1);
+		image_yscale = clamp( image_yscale, 0, 1);
+		depth = layer_get_depth( "Background") - 50;
 	};
-	sprite_alpha = clamp( sprite_alpha, 0, 1);
-	image_xscale = clamp( image_xscale, 0, 1);
-	image_yscale = clamp( image_yscale, 0, 1);
+
 };
 #endregion
 maquina_de_estados = function()

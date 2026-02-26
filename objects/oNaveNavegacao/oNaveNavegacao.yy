@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sNaveNavegacao",
-    "path":"sprites/sNaveNavegacao/sNaveNavegacao.yy",
+    "name":"sNaveNavegacaoCol",
+    "path":"sprites/sNaveNavegacaoCol/sNaveNavegacaoCol.yy",
   },
   "spriteMaskId":null,
   "visible":true,
