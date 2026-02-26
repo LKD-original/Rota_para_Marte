@@ -1,4 +1,3 @@
-
 if (tem_texto)
 {
 	var _index = clamp( texto_atual, 0, array_length( textos) - 1),
@@ -33,24 +32,25 @@ if (tem_texto)
 		_opcao_b_w = _w - _x - _marg_w * 2,
 		_opcao_b_h = _h - _y - _marg_h - _marg_b;
 	//Desenhando a caixa de texto
-	draw_sprite_stretched( sTexto, 0, _caixa_texto_x, _caixa_texto_y, _caixa_texto_w, _caixa_texto_h);
+	draw_sprite_stretched( sUIDecisao, 0, _caixa_texto_x, _caixa_texto_y, _caixa_texto_w, _caixa_texto_h - _opcao_unica_h);
 	//Desenhando os botões de opções
 	if (!_opcao_unica_check)
 	{
-		draw_sprite_stretched( sTexto, opcao_image[0],  _opcao_a_x, _opcao_a_y, _opcao_a_w, _opcao_a_h);//Botão A
-		draw_sprite_stretched( sTexto, opcao_image[1], _opcao_b_x, _opcao_b_y, _opcao_b_w,_opcao_b_h);//Botão B
+		draw_sprite_stretched( Pixel_Buttom_1, opcao_image[0],  _opcao_a_x, _opcao_a_y, _opcao_a_w, _opcao_a_h);//Botão A
+		draw_sprite_stretched( Pixel_Buttom_1, opcao_image[1], _opcao_b_x, _opcao_b_y, _opcao_b_w,_opcao_b_h);//Botão B
 	}
 	else
 	{
-		draw_sprite_stretched( sTexto, opcao_image[0], _opcao_unica_x, _opcao_unica_y,  _opcao_unica_w,  _opcao_unica_h);//Botão único
+		draw_sprite_stretched( Pixel_Buttom_1, opcao_image[0], _opcao_unica_x, _opcao_unica_y,  _opcao_unica_w,  _opcao_unica_h);//Botão único
 	};
 	#endregion
 	#region Desenhando os textos
 	var _txt = scribble( textos[texto_atual][0]),
-		_txt_marg = sprite_get_width( sTexto) / 8;
+		_txt_margw = sprite_get_width( sUIDecisao) / 4,
+		_txt_margh = sprite_get_height( sUIDecisao) / 3;
 	_txt.starting_format( "fTextoTeste", c_white);
-	_txt.wrap( _caixa_texto_w - _txt_marg);
-	_txt.draw( _x + _txt_marg, _y + _txt_marg, maquina_de_escrever);
+	_txt.wrap( _caixa_texto_w - _txt_margw * 2);
+	_txt.draw( _x + _txt_margw, _y + _txt_margh, maquina_de_escrever);
 	//Desenhando 1 ou 2 textos
 	if (_opcao_unica_check)
 	{
@@ -58,8 +58,8 @@ if (tem_texto)
 		var _txt_u = scribble( textos[texto_atual][1]);
 		_txt_u.starting_format( "fTextoTeste", c_white);
 		_txt_u.align( fa_center, fa_middle);
-		_txt_u.wrap( _opcao_a_w * 2 - _txt_marg);
-		_txt_u.draw( _opcao_b_x + _txt_marg, _opcao_a_y + _opcao_a_h / 2);
+		_txt_u.wrap( _opcao_a_w * 2 - _txt_margw);
+		_txt_u.draw( _opcao_b_x + _txt_margw, _opcao_a_y + _opcao_a_h / 2);
 	}
 	else
 	{
@@ -67,13 +67,13 @@ if (tem_texto)
 		var _txt_a = scribble( textos[texto_atual][1]);
 		_txt_a.starting_format( "fTextoTeste", c_white);
 		_txt_a.align( fa_center, fa_middle);
-		_txt_a.wrap( _opcao_a_w - _txt_marg);
+		_txt_a.wrap( _opcao_a_w - _txt_margw);
 		_txt_a.draw( _opcao_a_x + _opcao_a_w / 2, _opcao_a_y + _opcao_a_h / 2);
 		//Opção B
 		var _txt_b = scribble( textos[texto_atual][2]);
 		_txt_b.starting_format( "fTextoTeste", c_white);
 		_txt_b.align( fa_center, fa_middle);
-		_txt_b.wrap( _opcao_b_w - _txt_marg);
+		_txt_b.wrap( _opcao_b_w - _txt_margw);
 		_txt_b.draw( _opcao_b_x + _opcao_b_w / 2, _opcao_b_y + _opcao_b_h / 2);
 	};
 	#endregion
@@ -94,37 +94,61 @@ if (tem_estacao)
 		_caixa_texto_y = _y,
 		_caixa_texto_w = _w - _x - _marg_w,
 		_caixa_texto_h = _h - _y - _marg_h,
-		//Retratos da estação
-		_ret_sprite = sTexto,
-		_ret_scale = 2,
-		_ret_marg_x = sprite_get_width( sTexto) / 2 * _ret_scale,
-		_ret_marg_y = sprite_get_height( sTexto);
+		//Molduras da estação
+		_mold_sprite = sUIMoldura,
+		_mold_scale = 2,
+		_mold_marg_x = sprite_get_width( _mold_sprite) / 2 * _mold_scale,
+		_mold_marg_y = sprite_get_height( _mold_sprite) * _mold_scale;
 	//Desenhando a caixa de texto
-	draw_sprite_stretched( sTexto, 0, _caixa_texto_x, _caixa_texto_y, _caixa_texto_w, _caixa_texto_h);
+	draw_sprite_stretched( sUIDecisao, 0, _caixa_texto_x, _caixa_texto_y, _caixa_texto_w, _caixa_texto_h);
 	//Desenhando os tripulantes da estação
 	for (var _i = 0; _i < 4; _i++)
 	{
-		draw_sprite_ext( sTexto, 0, _caixa_texto_x + _ret_marg_x + (_ret_marg_x * 2 * _i), _caixa_texto_y + _ret_marg_y * .75, _ret_scale, _ret_scale, 0, c_white, 1);
+		//Posição das molduras
+		var _mold_x = _caixa_texto_x + _mold_marg_x + (_mold_marg_x * 2 * _i),
+			_mold_y = _caixa_texto_y + _mold_marg_y * .375,
+		//Posição dos retratos
+			_ret_x = _mold_x + _mold_marg_x,
+			_ret_y = _mold_y + _mold_marg_y / 2;
+		draw_sprite_ext( sUIRetratos, 0, _ret_x, _ret_y, _mold_scale, _mold_scale, 0, c_white, 1);
+		draw_sprite_ext( _mold_sprite, 0, _mold_x, _mold_y, _mold_scale, _mold_scale, 0, c_white, 1);	
 	};
 	//Desenhando os tripulantes da nave
 	for (var _i = 0; _i < 4; _i++)
 	{
-		draw_sprite_ext( sTexto, 0, _caixa_texto_x + _ret_marg_x + (_ret_marg_x * 2 * _i), _caixa_texto_y + _ret_marg_y * 4, _ret_scale, _ret_scale, 0, c_white, 1);
+		//Posição das molduras
+		var _mold_x = _caixa_texto_x + _mold_marg_x + (_mold_marg_x * 2 * _i),
+			_mold_y = _caixa_texto_y + _caixa_texto_h - _mold_marg_y * .375,
+		//Posição dos retratos
+			_ret_x = _mold_x + _mold_marg_x,
+			_ret_y = _mold_y + _mold_marg_y / 2;
+		draw_sprite_ext( sUIRetratos, 0, _ret_x, _ret_y, _mold_scale, _mold_scale, 0, c_white, 1);
+		draw_sprite_ext( _mold_sprite, 0, _mold_x, _mold_y, _mold_scale, _mold_scale, 0, c_white, 1);
 	};
+	//Desenhando o botão principal
+	var _bot_cen = _caixa_texto_x + (_caixa_texto_w / 2),//H
+		_bot_mid = _caixa_texto_y + (_caixa_texto_h / 2),//V
+		_bot_w = sprite_get_width( Pixel_Buttom_1) * _mold_scale / 2,
+		_bot_h = sprite_get_height( Pixel_Buttom_1) * _mold_scale / 4,
+		_bot_x = _bot_cen - _bot_w,
+		_bot_y = _bot_mid - _bot_h,
+		_bot_x2 = (_bot_cen + _bot_w) - _bot_x,
+		_bot_y2 = (_bot_mid + _bot_h) - _bot_y;
+	draw_sprite_stretched( Pixel_Buttom_1, 0, _bot_x, _bot_y, _bot_x2, _bot_y2);
 	#endregion
 	#region Desenhando os textos
+	//Criando as variáveis
+	var _txt_est = scribble( "Estação Espacial"),
+		_txt_nav = scribble( "Nave"),
+		_txt_marg = sprite_get_width( sUIDecisao) / 8;
 	//Informando quem é a estação
-	var _txt = scribble( "Estação Espacial"),
-		_txt_marg = sprite_get_width( sTexto) / 8;
-	_txt.align( fa_center, fa_top);
-	_txt.starting_format( "fTextoTeste", c_white);
-	_txt.draw( _w / 2, _y + _txt_marg);
+	_txt_est.align( fa_center, fa_top);
+	_txt_est.starting_format( "fTextoTeste", c_white);
+	_txt_est.draw( _w / 2, _y + _txt_marg);
 	//Informando quem é a nave
-	var _txt = scribble( "Nave"),
-		_txt_marg = sprite_get_width( sTexto) / 8;
-	_txt.align( fa_center, fa_bottom);
-	_txt.starting_format( "fTextoTeste", c_white);
-	_txt.draw( _w / 2, _h - _marg_h - _txt_marg);
+	_txt_nav.align( fa_center, fa_bottom);
+	_txt_nav.starting_format( "fTextoTeste", c_white);
+	_txt_nav.draw( _w / 2, _h - _marg_h - _txt_marg);
 	#endregion
 };
 draw_self();//DEBUG

@@ -31,7 +31,7 @@ texto_atual = 0;//Define em qual texto estou
 maquina_de_escrever = scribble_typist().in( 1, 2);
 #endregion
 numa_opcao = 0;//Determina em qual opção está o mouse(0 --- nenhum, 1 --- botão A, 2 --- botão B)
-ativacao_max = FPS/8;
+ativacao_max = FPS/4;
 ativacao = 0;
 ativado = 0;//Determina qual botão foi ativado
 acao_a = function()//O que o botão A ou ÚNICO fazem
