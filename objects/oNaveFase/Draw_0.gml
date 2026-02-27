@@ -1,4 +1,3 @@
-
 var _can_x = x - lengthdir_x( tiro_y_pos * image_xscale, ang_nave - 90),
 	_can_y = y - lengthdir_y( tiro_y_pos * image_yscale, ang_nave - 90),
 	_can_ang = estado != "morte" ? 0 : ang_nave,

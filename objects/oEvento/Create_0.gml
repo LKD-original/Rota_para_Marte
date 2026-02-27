@@ -114,4 +114,102 @@ texto_adm = function()
 #endregion
 #region Sistema de estação
 tem_estacao = false;//Determina quando desenhar a estação
+est_botao_estacao = [0, 0, 0, 0];//Botões da estação
+est_botao_nave = [0, 0, 0, 0];//Botões da nave
+est_botao_acao =  0;//Botão de ação
+est_tripulantes = [];//Tripulantes da estação
+est_escolhido = [ 0, 0];//Informa se eu escolhi algum botão 0 --- Estação; 1 --- Nave
+for (var _i = 0; _i < 4; _i++)
+{
+	est_tripulantes[_i] = cria_tripulacao();
+};
+estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
+{
+	os_controles();
+	#region PEGANDO INFORMAÇÕES DA GUI
+	//SE FOR ALTERAR, LEMBRE-SE DAS VARIÁVEIS NO CREATE
+	var _est_w = room_width,//Largura da gui
+		_est_h = room_height,//Altura da guo
+		_est_marg_w = _est_w / 4,//Margem horizontal da tela
+		_est_marg_h = _est_h / 14,//Margem vertical da tela
+		_est_marg_b = _est_h / 4,//Margem vertical do botão
+		_est_x = _est_marg_w,//Posição x da caixa de texto
+		_est_y = _est_h / 3,//Posição y da caixa de texto
+		//Posição da caixa de texto
+		_est_caixa_texto_x = _est_x,
+		_est_caixa_texto_y = _est_y,
+		_est_caixa_texto_w = _est_w - _est_x - _est_marg_w,
+		_est_caixa_texto_h = _est_h - _est_y - _est_marg_h,
+		//Molduras da estação
+		_est_mold_sprite = sUIMoldura,
+		_est_mold_scale = 2,
+		_est_mold_marg_x = sprite_get_width( _est_mold_sprite) / 2 * _est_mold_scale,
+		_est_mold_marg_y = sprite_get_height( _est_mold_sprite) * _est_mold_scale;
+		//Resetando todos os valores
+		for (var _i = 0; _i < 4; _i++)
+		{
+			//Só volto ao normal se não estiver desativo
+			if (est_botao_estacao[_i] != 2) est_botao_estacao[_i] = 0;
+			if (est_botao_nave[_i] != 2) est_botao_nave[_i] = 0;
+		};
+		//Região da estação
+		for (var _i = 0; _i < 4; _i++)
+		{
+			//Posição das molduras
+			var _est_mold_x = _est_caixa_texto_x + _est_mold_marg_x + (_est_mold_marg_x * 2 * _i),
+				_est_mold_y = _est_caixa_texto_y + _est_mold_marg_y * .375;
+			if ((mouse_x >= _est_mold_x and mouse_x <= _est_mold_x + _est_mold_marg_x * 2) and	
+				(mouse_y >= _est_mold_y and mouse_y <= _est_mold_y + _est_mold_marg_y))
+			{
+				if (est_botao_estacao[_i] != 2) 
+				{
+					est_botao_estacao[_i] = 1;
+					if (c_confirmar_solto and !est_escolhido[0]) 
+					{
+						est_botao_estacao[_i] = 2;
+						est_escolhido[0] = true;
+					};
+				}
+				else
+				{
+					if (c_confirmar_solto) 
+					{
+						est_botao_estacao[_i] = 1;
+						est_escolhido[0] = false;
+					};
+				};
+			};
+		};
+		//Região da nave
+		//Desenhando os tripulantes da nave
+		for (var _i = 0; _i < 4; _i++)
+		{
+			//Posição das molduras
+			var _est_mold_x = _est_caixa_texto_x + _est_mold_marg_x + (_est_mold_marg_x * 2 * _i),
+				_est_mold_y = _est_caixa_texto_y + _est_mold_marg_y * 2;
+			if ((mouse_x >= _est_mold_x and mouse_x <= _est_mold_x + _est_mold_marg_x * 2) and	
+			(mouse_y >= _est_mold_y and mouse_y <= _est_mold_y + _est_mold_marg_y))
+			{
+				if (est_botao_nave[_i] != 2) 
+				{
+					est_botao_nave[_i] = 1;
+					if (c_confirmar_solto and !est_escolhido[1]) 
+					{
+						est_botao_nave[_i] = 2;
+						est_escolhido[1] = true;
+					};
+				}
+				else
+				{
+					if (c_confirmar_solto) 
+					{
+						est_botao_nave[_i] = 1;
+						est_escolhido[1] = false;
+					};
+				};
+			};
+		};
+		//Região do botão de ação
+	#endregion
+};
 #endregion
