@@ -129,6 +129,9 @@
   },
   "name":"Entre_Terras",
   "resources":[
+    {"id":{"name":"Font4","path":"fonts/Font4/Font4.yy",},},
+    {"id":{"name":"Font5","path":"fonts/Font5/Font5.yy",},},
+    {"id":{"name":"Font6","path":"fonts/Font6/Font6.yy",},},
     {"id":{"name":"fTexto","path":"fonts/fTexto/fTexto.yy",},},
     {"id":{"name":"fTextoTeste","path":"fonts/fTextoTeste/fTextoTeste.yy",},},
     {"id":{"name":"scribble_fallback_font","path":"fonts/scribble_fallback_font/scribble_fallback_font.yy",},},
