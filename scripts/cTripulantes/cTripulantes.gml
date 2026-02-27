@@ -1,4 +1,4 @@
-global.tripulacao = [ [0, 0, 0, 0], [0, 2, 0, 0], [0, 22, 0, 0], [0, 17, 0, 0]];//Tripulantes na nave
+global.tripulacao = [ ["Marquinho", 12, 3, 0], ["Marcão", 2, 3, 0], [0, 0, 0, 0], [0, 0, 0, 0]];//Tripulantes na nave
 enum TRIP
 {
 	nome,

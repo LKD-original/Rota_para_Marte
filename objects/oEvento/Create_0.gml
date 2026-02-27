@@ -117,12 +117,14 @@ tem_estacao = false;//Determina quando desenhar a estação
 est_botao_estacao = [0, 0, 0, 0];//Botões da estação
 est_botao_nave = [0, 0, 0, 0];//Botões da nave
 est_botao_acao =  0;//Botão de ação
+est_botao_acao_mod = 0;//Modo do botão | 0 --- Inativo | 1 --- Expulsar | 2 --- Adicionar | 3 --- Trocar
 est_tripulantes = [];//Tripulantes da estação
 est_escolhido = [ 0, 0];//Informa se eu escolhi algum botão 0 --- Estação; 1 --- Nave
 for (var _i = 0; _i < 4; _i++)
 {
 	est_tripulantes[_i] = cria_tripulacao();
 };
+
 estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 {
 	os_controles();
@@ -144,7 +146,17 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 		_est_mold_sprite = sUIMoldura,
 		_est_mold_scale = 2,
 		_est_mold_marg_x = sprite_get_width( _est_mold_sprite) / 2 * _est_mold_scale,
-		_est_mold_marg_y = sprite_get_height( _est_mold_sprite) * _est_mold_scale;
+		_est_mold_marg_y = sprite_get_height( _est_mold_sprite) * _est_mold_scale,
+		//Botão principal
+		_est_bot_cen = _est_caixa_texto_x + (_est_caixa_texto_w / 2),//H
+		_est_bot_mid =_est_caixa_texto_y + (_est_caixa_texto_h / 2),//V
+		_est_bot_w = sprite_get_width( sUIBotao) * _est_mold_scale,
+		_est_bot_h = sprite_get_height( sUIBotao) * _est_mold_scale / 4,
+		_est_bot_x = _est_bot_cen - _est_bot_w,
+		_est_bot_y = _est_bot_mid - _est_bot_h,
+		_est_bot_x2 = (_est_bot_cen + _est_bot_w) - _est_bot_x,
+		_est_bot_y2 = (_est_bot_mid + _est_bot_h) - _est_bot_y;
+		#endregion
 		//Resetando todos os valores
 		for (var _i = 0; _i < 4; _i++)
 		{
@@ -181,7 +193,6 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 			};
 		};
 		//Região da nave
-		//Desenhando os tripulantes da nave
 		for (var _i = 0; _i < 4; _i++)
 		{
 			//Posição das molduras
@@ -210,6 +221,43 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 			};
 		};
 		//Região do botão de ação
-	#endregion
+		est_botao_acao = 0;//Deixando-o inativo
+		est_botao_acao_mod = 0;
+		for (var _i = 0; _i < 4; _i++)//Determinando quando ativar o botão e o que tem nele
+		{
+			//Expulsando tripulante
+			if (est_botao_nave[_i] == 2 and global.tripulacao[_i][TRIP.nome] != 0)
+			{
+				est_botao_acao = 4;
+				est_botao_acao_mod = 1;
+			};
+			//Adicionando tripulante
+			if (est_botao_estacao[_i] == 2 and est_tripulantes[_i][TRIP.nome] != 0)
+			{
+				for (var _j = 0; _j < 4; _j++)//Verificando os botões de nave
+				{
+					if (est_botao_nave[_j] == 2) 
+					{
+						if (global.tripulacao[_j][TRIP.nome] == 0)//Não tem tripulante
+						{
+							est_botao_acao = 3;
+							est_botao_acao_mod = 2;
+						}
+						else//tem tripulante
+						{
+							est_botao_acao = 1;
+							est_botao_acao_mod = 3;
+						};
+					};
+				};
+			};
+		};
+		if ((mouse_x >= _est_bot_x and mouse_x <= _est_bot_x + _est_bot_x2) and
+			(mouse_y >= _est_bot_y and mouse_y <= _est_bot_y + _est_bot_y2))
+		{
+			if (est_botao_acao > 0) est_botao_acao = 2;
+		};
+
+	if (keyboard_check_pressed( vk_enter)) instance_destroy();
 };
 #endregion

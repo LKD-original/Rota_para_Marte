@@ -134,7 +134,7 @@ if (tem_estacao)
 		_bot_y = _bot_mid - _bot_h,
 		_bot_x2 = (_bot_cen + _bot_w) - _bot_x,
 		_bot_y2 = (_bot_mid + _bot_h) - _bot_y;
-	draw_sprite_stretched( sUIBotao, 3, _bot_x, _bot_y, _bot_x2, _bot_y2);
+	draw_sprite_stretched( sUIEstBotao, est_botao_acao, _bot_x, _bot_y, _bot_x2, _bot_y2);
 	#endregion
 	#region Desenhando os textos
 	//Criando as variáveis
@@ -149,6 +149,12 @@ if (tem_estacao)
 	_txt_nav.align( fa_center, fa_bottom);
 	_txt_nav.starting_format( "fTextoTeste", c_white);
 	_txt_nav.draw( _w / 2, _h - _marg_h - _txt_marg);
+	//Desenhando o botão de ação
+	var _modos = ["------", "Expulsar", "Adicionar", "Trocar"],
+		_txt_bot = scribble( _modos[est_botao_acao_mod]);
+	_txt_bot.align( fa_center, fa_middle);
+	_txt_bot.starting_format( "fTextoTeste", c_white);
+	_txt_bot.draw( _bot_cen, _bot_mid);
 	#endregion
 };
-//draw_self();//DEBUG
+draw_self();//DEBUG
