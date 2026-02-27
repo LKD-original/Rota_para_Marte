@@ -155,7 +155,7 @@ if (tem_estacao)
 	_txt_nav.starting_format( "fTextoTeste", c_white);
 	_txt_nav.draw( _w / 2, _h - _marg_h - _txt_marg);
 	//Desenhando o botão de ação
-	var _modos = ["------", "Expulsar", "Adicionar", "Trocar"],
+	var _modos = ["------", "Expulsar", "Adicionar"],
 		_txt_bot = scribble( _modos[est_botao_acao_mod]);
 	_txt_bot.align( fa_center, fa_middle);
 	_txt_bot.starting_format( "fTextoTeste", c_white);

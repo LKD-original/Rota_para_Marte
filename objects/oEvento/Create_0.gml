@@ -117,7 +117,7 @@ tem_estacao = false;//Determina quando desenhar a estação
 est_botao_estacao = [0, 0, 0, 0];//Botões da estação
 est_botao_nave = [0, 0, 0, 0];//Botões da nave
 est_botao_acao =  0;//Botão de ação
-est_botao_acao_mod = 0;//Modo do botão | 0 --- Inativo | 1 --- Expulsar | 2 --- Adicionar | 3 --- Trocar
+est_botao_acao_mod = 0;//Modo do botão | 0 --- Inativo | 1 --- Expulsar | 2 --- Adicionar
 est_tripulantes = [];//Tripulantes da estação
 est_escolhido = [ 0, 0];//Informa se eu escolhi algum botão 0 --- Estação; 1 --- Nave
 est_confirmar_delay = 0;
@@ -165,8 +165,8 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 		//Resetando todos os valores
 		for (var _i = 0; _i < 4; _i++)
 		{
-			//Só volto ao normal se não estiver desativo
-			if (est_botao_estacao[_i] != 2) est_botao_estacao[_i] = 0;
+			//Só volto ao normal se não estiver desativado
+			if (est_botao_estacao[_i] != 2 and est_botao_estacao[_i] != 3) est_botao_estacao[_i] = 0;
 			if (est_botao_nave[_i] != 2) est_botao_nave[_i] = 0;
 		};
 		//Região da estação
@@ -178,21 +178,24 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 			if ((mouse_x >= _est_mold_x and mouse_x <= _est_mold_x + _est_mold_marg_x * 2) and	
 				(mouse_y >= _est_mold_y and mouse_y <= _est_mold_y + _est_mold_marg_y))
 			{
-				if (est_botao_estacao[_i] != 2) 
+				if (est_botao_estacao[_i] != 3)//Se não está na nave
 				{
-					est_botao_estacao[_i] = 1;
-					if (c_confirmar_solto and !est_escolhido[0]) 
-					{
-						est_botao_estacao[_i] = 2;
-						est_escolhido[0] = true;
-					};
-				}
-				else
-				{
-					if (c_confirmar_solto) 
+					if (est_botao_estacao[_i] != 2) 
 					{
 						est_botao_estacao[_i] = 1;
-						est_escolhido[0] = false;
+						if (c_confirmar_solto and !est_escolhido[0]) 
+						{
+							est_botao_estacao[_i] = 2;
+							est_escolhido[0] = true;
+						};
+					}
+					else
+					{
+						if (c_confirmar_solto) 
+						{
+							est_botao_estacao[_i] = 1;
+							est_escolhido[0] = false;
+						};
 					};
 				};
 			};
@@ -250,8 +253,8 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 						}
 						else//tem tripulante
 						{
-							est_botao_acao = 1;
-							est_botao_acao_mod = 3;
+							est_botao_acao = 4;
+							est_botao_acao_mod = 1;//Primeiro expulso o indivíduo
 						};
 					};
 				};
@@ -278,10 +281,42 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 						{
 							if (est_botao_nave[_i] == 2)
 							{
+								for (var _j = 0; _j < 4; _j++)//Verificando se este tripulante não é da nave
+								{
+									//Se for da estação, ele só volta
+									if (est_tripulantes[_j][TRIP.identidade] == global.tripulacao[_i][TRIP.identidade])
+									{
+										est_botao_estacao[_j] = 0;
+									};
+								};
 								var _not = instance_create_layer( _not_x, _not_y, "Notificacao", oNotificacao);
 								_not.txt = "[c_red]" + global.tripulacao[_i][TRIP.nome] + " saiu da nave."
 								//Tirando ele efetivamente da nave
 								global.tripulacao[_i] = [0, 0, 0, 0]
+							};
+						}
+						//Zerando o visual dos botões
+						est_botao_nave = [ 0, 0, 0, 0];
+					break;
+					case 2://Adicionando
+						est_escolhido[0] = false;
+						var _tripulante = [];//Tripulante escolhido
+						for (var _i = 0; _i < 4; _i++)//Verificando quem foi escolhido
+						{
+							if (est_botao_estacao[_i] == 2)
+							{
+								est_botao_estacao[_i] = 3;
+								array_copy( _tripulante, 0, est_tripulantes[_i], 0, TRIP.total)
+							};
+						};
+						est_escolhido[1] = false;
+						for (var _i = 0; _i < 4; _i++)
+						{
+							if (est_botao_nave[_i] == 2)//Botão selecionado
+							{
+								var _not = instance_create_layer( _not_x, _not_y, "Notificacao", oNotificacao);
+								_not.txt = "[c_lime]" + _tripulante[TRIP.nome] + " entrou na nave."
+								array_copy( global.tripulacao[_i], 0, _tripulante, 0, TRIP.total);
 							};
 						}
 						//Zerando o visual dos botões
