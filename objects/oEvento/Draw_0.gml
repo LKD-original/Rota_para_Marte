@@ -133,7 +133,12 @@ if (tem_estacao)
 		_bot_x = _bot_cen - _bot_w,
 		_bot_y = _bot_mid - _bot_h,
 		_bot_x2 = (_bot_cen + _bot_w) - _bot_x,
-		_bot_y2 = (_bot_mid + _bot_h) - _bot_y;
+		_bot_y2 = (_bot_mid + _bot_h) - _bot_y,
+		_delay = 100 * est_confirmar_delay/est_confirmar_delay_max,
+		//Determina a cor da barra de vida
+		_bar_color_max = [ c_gray, c_red, c_lime, c_aqua],
+		_bar_color = _bar_color_max[est_botao_acao_mod];//Determina a cor da barra de vida
+	draw_healthbar( _bot_x, _bot_y, _bot_x + _bot_x2, _bot_y + _bot_y2, _delay, c_white, _bar_color, _bar_color, 0, false, false);
 	draw_sprite_stretched( sUIEstBotao, est_botao_acao, _bot_x, _bot_y, _bot_x2, _bot_y2);
 	#endregion
 	#region Desenhando os textos
@@ -157,4 +162,4 @@ if (tem_estacao)
 	_txt_bot.draw( _bot_cen, _bot_mid);
 	#endregion
 };
-draw_self();//DEBUG
+//draw_self();//DEBUG

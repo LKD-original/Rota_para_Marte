@@ -120,6 +120,8 @@ est_botao_acao =  0;//Botão de ação
 est_botao_acao_mod = 0;//Modo do botão | 0 --- Inativo | 1 --- Expulsar | 2 --- Adicionar | 3 --- Trocar
 est_tripulantes = [];//Tripulantes da estação
 est_escolhido = [ 0, 0];//Informa se eu escolhi algum botão 0 --- Estação; 1 --- Nave
+est_confirmar_delay = 0;
+est_confirmar_delay_max = FPS;
 for (var _i = 0; _i < 4; _i++)
 {
 	est_tripulantes[_i] = cria_tripulacao();
@@ -155,7 +157,10 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 		_est_bot_x = _est_bot_cen - _est_bot_w,
 		_est_bot_y = _est_bot_mid - _est_bot_h,
 		_est_bot_x2 = (_est_bot_cen + _est_bot_w) - _est_bot_x,
-		_est_bot_y2 = (_est_bot_mid + _est_bot_h) - _est_bot_y;
+		_est_bot_y2 = (_est_bot_mid + _est_bot_h) - _est_bot_y,
+		//Notificação
+		_not_x = 640,
+		_not_y = 224;
 		#endregion
 		//Resetando todos os valores
 		for (var _i = 0; _i < 4; _i++)
@@ -257,7 +262,38 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 		{
 			if (est_botao_acao > 0) est_botao_acao = 2;
 		};
-
-	if (keyboard_check_pressed( vk_enter)) instance_destroy();
+		if (c_confirmar and est_botao_acao == 2)
+		{
+			//Delay de ativação
+			if (est_confirmar_delay < est_confirmar_delay_max) est_confirmar_delay++;
+			//Agindo
+			if (est_confirmar_delay >= est_confirmar_delay_max) 
+			{
+				est_confirmar_delay = 0;
+				switch(est_botao_acao_mod)//Agindo conforme os modos
+				{
+					case 1://Expulsando
+						est_escolhido[1] = false;
+						for (var _i = 0; _i < 4; _i++)
+						{
+							if (est_botao_nave[_i] == 2)
+							{
+								var _not = instance_create_layer( _not_x, _not_y, "Notificacao", oNotificacao);
+								_not.txt = "[c_red]" + global.tripulacao[_i][TRIP.nome] + " saiu da nave."
+								//Tirando ele efetivamente da nave
+								global.tripulacao[_i] = [0, 0, 0, 0]
+							};
+						}
+						//Zerando o visual dos botões
+						est_botao_nave = [ 0, 0, 0, 0];
+					break;
+				};
+			};
+		}
+		else
+		{
+			//Delay de desativação
+			if (est_confirmar_delay > 0) est_confirmar_delay--;
+		};
 };
 #endregion
