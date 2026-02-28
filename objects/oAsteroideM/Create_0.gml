@@ -1,6 +1,7 @@
 event_inherited();
 estado_morte = function( _destroco, _qtd, _min)
 {
+	tem_colisao = false;
 	image_alpha -= .1;
 	if (image_alpha <= .1) 
 	{

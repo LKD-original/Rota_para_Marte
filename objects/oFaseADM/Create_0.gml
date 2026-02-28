@@ -34,17 +34,29 @@ enum GERA
 gera_tipo = 0;
 obj_gera = [];//Objetos a gerar
 ult_gera = [ 0, 0, 0, 0, 0];//Últimos 3 objetos (evita repetição)
+fase_lim = [0, 0];//Determina os limites da geração de acordo com o tipo de fase
 adm_de_geracao = function()
 {
-	//Aleatoriezando a próxima geração
-	gera_tipo = irandom_range( GERA.asteroide_g_inicio, GERA.asteroide_g_fim);
-	while(array_contains( ult_gera, gera_tipo))
+	#region FASE
+	switch(global.fase_tipo)
 	{
-		gera_tipo = irandom_range( GERA.asteroide_g_inicio, GERA.asteroide_g_fim);
+		case FASE.asteroide: fase_lim = [GERA.asteroide_inicio, GERA.asteroide_fim]; break;
+		case FASE.asteroide_grande: fase_lim = [GERA.asteroide_g_inicio, GERA.asteroide_g_fim]; break;
+	};
+	show_debug_message( fase_lim);
+	//Gerando de acordo com a fase
+	gera_tipo = irandom_range( fase_lim[0], fase_lim[1]);
+	if (fase_lim[0] != 0 or fase_lim[1] != 0)
+	{
+		while(array_contains( ult_gera, gera_tipo))//Diminuindo a repetição
+		{
+			gera_tipo = irandom_range( fase_lim[0], fase_lim[1]);
+		};
 	};
 	array_push( ult_gera, gera_tipo);
 	if (array_length( ult_gera) > 5) array_shift( ult_gera)
-	show_debug_message( ult_gera)
+	#endregion
+	#region GERANDO
 	inst_det = function( _inst) {};
 	switch( gera_tipo)
 	{
@@ -167,6 +179,7 @@ adm_de_geracao = function()
 		break;
 		#endregion
 	};
+	#endregion
 };
 gera_inimigo = function()
 {
@@ -175,7 +188,6 @@ gera_inimigo = function()
 		var _inst = instance_create_layer( obj_gera[_i][1], obj_gera[_i][2], "Inimigos", obj_gera[_i][0]);
 		inst_det( _inst);
 	};
-	inst_det = function( _inst) {};//Resetando
 };
 adm_de_geracao();
 oila = FPS * 40;

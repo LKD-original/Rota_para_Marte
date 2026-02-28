@@ -3,6 +3,7 @@ diagonal = true;
 movimento = "livre";//livre;grid;
 estado = "";//Determina o estado do objeto
 colisores = [];//Com quem o objeto colide
+tem_colisao = true;//Se o disparo do jogador colide
 #region Movimento livre
 
 deslizar = false;//Determina se aplica aceleração e desaceleração
@@ -166,6 +167,7 @@ estado_morte = function()
 {
 	image_alpha -= .1;
 	if (image_alpha <= .1) instance_destroy();
+	tem_colisao = false;
 };
 //Posicionando o jogador no grid
 //x = floor(x / grid) * grid;

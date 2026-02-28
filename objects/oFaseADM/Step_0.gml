@@ -5,5 +5,5 @@ if (int <= 0 and oila > 0)
 	int = int_max;
 };
 int--;
-oila--;
+//oila--;
 //if (keyboard_check_pressed( vk_enter)) show_error( global.informacao, false);

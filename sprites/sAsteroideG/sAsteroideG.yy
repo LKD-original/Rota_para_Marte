@@ -26,8 +26,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Meteoros",
-    "path":"folders/Sprites/Fase/Inimigos/Meteoros.yy",
+    "name":"Asteroides",
+    "path":"folders/Sprites/Fase/Inimigos/Asteroides.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

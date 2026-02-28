@@ -25,6 +25,7 @@ os_controles();//Criando os controles
 #region Sistema de disparo
 tiro_cadencia_max = FPS / 2.5;//Quantidade de disparos
 tiro_cadencia = 0;
+tiro_spr = 0;//Variável de controle para animação
 tiro_adm = function()
 {
 	os_controles()
@@ -37,6 +38,7 @@ tiro_adm = function()
 		_tiro.image_angle = 90;
 		_tiro.speed = 16;
 		tiro_cadencia = tiro_cadencia_max;//Resetando o timer
+		tiro_spr = y;
 	};
 };
 #endregion
@@ -77,10 +79,10 @@ enum ID_SPRITE//Facilitar o acesso
 };
 sprites_totais = [ sNaveParada, sNaveMovendo, sNaveCanhao];//Todos os sprites
 sprites_frame = array_create( array_length( sprites_totais), 0);//Frame dos sprites
-///@method sprite_anima( sprite para animar[use o ID], o que fazer com o sprite no fim);
-sprite_anima = function( _sprite, _fim = 0)//Anima os sprites
+///@method sprite_anima( sprite para animar[use o ID], o que fazer com o sprite no fim, velocidade da animação);
+sprite_anima = function( _sprite, _fim = 0, _vel = sprite_get_speed( sprites_totais[_sprite]) / FPS)//Anima os sprites
 {
-	sprites_frame[_sprite] += sprite_get_speed( sprites_totais[_sprite]) / FPS;
+	sprites_frame[_sprite] += _vel;
 	if (sprites_frame[_sprite] >= sprite_get_number( sprites_totais[_sprite])) 
 	{
 		_fim = clamp( _fim, 0, 1);
@@ -116,10 +118,11 @@ sprite_adm = function()//Método para a criação de sprites independentes
 	};
 	#endregion
 	#region Sprite do canhão
-	if (tiro_cadencia > 0)
+	if (tiro_spr or sprites_frame[ID_SPRITE.canhao] >= 1)
 	{
 		if (estado == "morte") sprite_anima( ID_SPRITE.canhao , 1);
-		else sprite_anima( ID_SPRITE.canhao , 0);
+		else sprite_anima( ID_SPRITE.canhao , 0,  (FPS - tiro_cadencia_max) / FPS);
+		if (sprites_frame[ID_SPRITE.canhao] >= 1) tiro_spr = false;
 	};
 	
 	#endregion

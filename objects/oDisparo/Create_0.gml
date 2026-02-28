@@ -2,7 +2,7 @@ colisores = oInimigoPai;
 destruicao = function()//Me destruindo ao colidir com alguém
 {
 	var _col = instance_place( x, y, colisores)
-	if ( _col and _col.estado != "morte")
+	if ( _col and _col.tem_colisao)
 	{
 		_col.dano();
 		//Destruindo o objeto
