@@ -23,7 +23,7 @@ global.lista_nomes_f = ["Maria", "Lúcia", "Florinda", "Anastácia", "Joséfa"];
 function cria_tripulacao()
 {
 	var _inf = [],//Informações do tripulante
-		_id = global.identidade++,
+		_id = ++global.identidade,
 		_gen = choose( 0, 1),//0 --- Homem, 1 --- Mulher
 		_nome, _ret, _poder;
 	if (_gen)//Mulher

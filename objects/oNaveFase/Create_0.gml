@@ -142,7 +142,7 @@ sprite_adm = function()//Método para a criação de sprites independentes
 		image_yscale -= .003;
 		image_xscale = clamp( image_xscale, 0, 1);
 		image_yscale = clamp( image_yscale, 0, 1);
-		depth = layer_get_depth( "Background") - 50;
+		depth = layer_get_depth( "Inimigos") + 50;
 	};
 
 };

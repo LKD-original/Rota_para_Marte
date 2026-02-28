@@ -17,6 +17,6 @@ maquina_de_estados = function()
 	switch( estado)
 	{
 		case "parado": estado_parado(); break;
-		case "morte": estado_morte( oAsteroideP, 4, 2); break;
+		case "morte": estado_morte( oAsteroideP, 8, 4); break;
 	}
 };

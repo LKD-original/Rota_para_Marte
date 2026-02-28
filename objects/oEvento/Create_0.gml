@@ -122,6 +122,9 @@ est_tripulantes = [];//Tripulantes da estação
 est_escolhido = [ 0, 0];//Informa se eu escolhi algum botão 0 --- Estação; 1 --- Nave
 est_confirmar_delay = 0;
 est_confirmar_delay_max = FPS;
+est_sair_spr = 1;//Sprite do botão de sair
+est_sair_temp_max = FPS;
+est_sair_temp = 0;
 for (var _i = 0; _i < 4; _i++)
 {
 	est_tripulantes[_i] = cria_tripulacao();
@@ -183,8 +186,9 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 					if (est_botao_estacao[_i] != 2) 
 					{
 						est_botao_estacao[_i] = 1;
-						if (c_confirmar_solto and !est_escolhido[0]) 
+						if (c_confirmar_solto) 
 						{
+							if ( est_escolhido[0]) est_botao_estacao = [0, 0, 0, 0];
 							est_botao_estacao[_i] = 2;
 							est_escolhido[0] = true;
 						};
@@ -212,8 +216,9 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 				if (est_botao_nave[_i] != 2) 
 				{
 					est_botao_nave[_i] = 1;
-					if (c_confirmar_solto and !est_escolhido[1]) 
+					if (c_confirmar_solto ) 
 					{
+						if (est_escolhido[1]) est_botao_nave = [0, 0, 0, 0];
 						est_botao_nave[_i] = 2;
 						est_escolhido[1] = true;
 					};
@@ -329,6 +334,46 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 		{
 			//Delay de desativação
 			if (est_confirmar_delay > 0) est_confirmar_delay--;
+		};
+		//Botão de sair
+		est_sair_spr = 1;
+		if ((mouse_x >= _est_bot_x + _est_bot_x2 and mouse_x <= _est_bot_x + _est_bot_x2 + _est_bot_w)
+			and (mouse_y >= _est_bot_y and mouse_y <= _est_bot_y + _est_bot_h * 2))
+		{
+			est_sair_spr = 2;
+		};
+		//Pressionando
+		if (c_confirmar and est_sair_spr == 2)
+		{
+			if (est_sair_temp < est_sair_temp_max) est_sair_temp++;
+			est_sair_spr = 4;
+		}
+		else
+		{
+			if (est_sair_temp > 0) est_sair_temp--;
+		};
+		//Finalmente saindo daqui
+		if (est_sair_temp >= est_sair_temp_max) 
+		{
+			var _tem_tripulante = false;
+				for (var _i = 0; _i < 4; _i++)
+				{
+					if (global.tripulacao[_i][TRIP.identidade] != 0)
+					{
+						_tem_tripulante = true;
+						break
+					};
+				};
+			if (_tem_tripulante)
+			{
+				instance_destroy();
+			}
+			else
+			{
+				var _inst = instance_create_layer( _not_x, _not_y, "Notificacao", oNotificacao);
+				_inst.txt = "[c_red]Você deve ao menos ter 1 tripulante!";
+				est_sair_temp = 0;
+			};
 		};
 };
 #endregion

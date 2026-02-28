@@ -48,33 +48,33 @@ if (tem_texto)
 	var _txt = scribble( textos[texto_atual][0]),
 		_txt_margw = sprite_get_width( sUIDecisao) / 4,
 		_txt_margh = sprite_get_height( sUIDecisao) / 3;
-	_txt.starting_format( "fTextoTeste", c_white);
+	_txt.starting_format( "fTextoPdr", c_white);
 	_txt.wrap( _caixa_texto_w - _txt_margw * 2);
-	_txt.draw( _x + _txt_margw, _y + _txt_margh, maquina_de_escrever);
+	_txt.draw( _x + _txt_margw, _y + _txt_margh - 4, maquina_de_escrever);
 	//Desenhando 1 ou 2 textos
 	if (_opcao_unica_check)
 	{
 		//Opção única
 		var _txt_u = scribble( textos[texto_atual][1]);
-		_txt_u.starting_format( "fTextoTeste", c_white);
+		_txt_u.starting_format( "fTextoPdr", c_white);
 		_txt_u.align( fa_center, fa_middle);
 		_txt_u.wrap( _opcao_a_w * 2 - _txt_margw);
-		_txt_u.draw( _opcao_b_x + _txt_margw, _opcao_a_y + _opcao_a_h / 2);
+		_txt_u.draw( _opcao_b_x + _txt_margw, _opcao_a_y + _opcao_a_h / 2 + 4);
 	}
 	else
 	{
 		//Opção A
 		var _txt_a = scribble( textos[texto_atual][1]);
-		_txt_a.starting_format( "fTextoTeste", c_white);
+		_txt_a.starting_format( "fTextoPdr", c_white);
 		_txt_a.align( fa_center, fa_middle);
 		_txt_a.wrap( _opcao_a_w - _txt_margw);
-		_txt_a.draw( _opcao_a_x + _opcao_a_w / 2, _opcao_a_y + _opcao_a_h / 2);
+		_txt_a.draw( _opcao_a_x + _opcao_a_w / 2, _opcao_a_y + _opcao_a_h / 2 + 4);
 		//Opção B
 		var _txt_b = scribble( textos[texto_atual][2]);
-		_txt_b.starting_format( "fTextoTeste", c_white);
+		_txt_b.starting_format( "fTextoPdr", c_white);
 		_txt_b.align( fa_center, fa_middle);
 		_txt_b.wrap( _opcao_b_w - _txt_margw);
-		_txt_b.draw( _opcao_b_x + _opcao_b_w / 2, _opcao_b_y + _opcao_b_h / 2);
+		_txt_b.draw( _opcao_b_x + _opcao_b_w / 2, _opcao_b_y + _opcao_b_h / 2 + 4);
 	};
 	#endregion
 }
@@ -140,6 +140,17 @@ if (tem_estacao)
 		_bar_color = _bar_color_max[est_botao_acao_mod];//Determina a cor da barra de vida
 	draw_healthbar( _bot_x, _bot_y, _bot_x + _bot_x2, _bot_y + _bot_y2, _delay, c_white, _bar_color, _bar_color, 0, false, false);
 	draw_sprite_stretched( sUIEstBotao, est_botao_acao, _bot_x, _bot_y, _bot_x2, _bot_y2);
+	//Botão de sair
+	var _sair_x = _bot_x + _bot_x2,
+		_sair_w = _mold_scale,
+		_sair_y = _bot_y,
+		_sair_h = _mold_scale / 2,
+		_sair_x2 = _sair_x + (sprite_get_width( sUIEstBotao)) * _sair_w,
+		_sair_y2 = _sair_y + (sprite_get_height( sUIEstBotao)) * _sair_h,
+		_sair_temp = est_sair_temp/est_sair_temp_max * 100
+	//Barra de carregamento
+	draw_healthbar( _sair_x, _sair_y, _sair_x2 , _sair_y2, _sair_temp, c_white, c_red, c_red, 0, 0, 0);
+	draw_sprite_ext( sUIEstBotao, est_sair_spr, _sair_x, _sair_y, _sair_w, _sair_h, 0, c_white, 1);
 	#endregion
 	#region Desenhando os textos
 	//Criando as variáveis
@@ -147,19 +158,25 @@ if (tem_estacao)
 		_txt_nav = scribble( "Nave"),
 		_txt_marg = sprite_get_width( sUIDecisao) / 8;
 	//Informando quem é a estação
+	_txt_est.starting_format( "fTextoPdr", c_white);
 	_txt_est.align( fa_center, fa_top);
-	_txt_est.starting_format( "fTextoTeste", c_white);
 	_txt_est.draw( _w / 2, _y + _txt_marg);
 	//Informando quem é a nave
+	_txt_nav.starting_format( "fTextoPdr", c_white);
 	_txt_nav.align( fa_center, fa_bottom);
-	_txt_nav.starting_format( "fTextoTeste", c_white);
-	_txt_nav.draw( _w / 2, _h - _marg_h - _txt_marg);
+	_txt_nav.draw( _w / 2, _h - _marg_h - _txt_marg / 2);
 	//Desenhando o botão de ação
 	var _modos = ["------", "Expulsar", "Adicionar"],
-		_txt_bot = scribble( _modos[est_botao_acao_mod]);
+		_txt_bot = scribble( _modos[est_botao_acao_mod]),
+		_y_plus = 5;
+	_txt_bot.starting_format( "fTextoPdr", c_white);
 	_txt_bot.align( fa_center, fa_middle);
-	_txt_bot.starting_format( "fTextoTeste", c_white);
-	_txt_bot.draw( _bot_cen, _bot_mid);
+	_txt_bot.draw( _bot_cen, _bot_mid + _y_plus);
+	//Botão de sair
+	var _txt_sair = scribble( "Sair");
+	_txt_sair.starting_format( "fTextoPdr", c_white);
+		_txt_sair.align( fa_center, fa_middle);
+	_txt_sair.draw( lerp( _sair_x, _sair_x2, .5), lerp( _sair_y, _sair_y2, .5) + _y_plus);
 	#endregion
 };
 //draw_self();//DEBUG

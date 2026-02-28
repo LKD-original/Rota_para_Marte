@@ -1,0 +1,1 @@
+textos = [["Meu Deus do céu... O que foi que eu fiz?", "ATENaaaaaS!!!", "HOMENS! DESTRUAM TUDO E TODOS!"]];

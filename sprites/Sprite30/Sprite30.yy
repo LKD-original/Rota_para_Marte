@@ -26,8 +26,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Estação",
-    "path":"folders/Sprites/Navegacao/Interface/Estação.yy",
+    "name":"Fase",
+    "path":"folders/Sprites/Fase.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
