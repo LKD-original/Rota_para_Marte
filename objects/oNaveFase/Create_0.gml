@@ -327,4 +327,12 @@ for (var _i = 0; _i < 4; _i++)
 	{
 		instance_create_layer( x, y, "Disparos", oCanhaoTeleguiado);
 	};
+	if (_poder == PODERES.def_extra)
+	{
+		instance_create_layer( x, y, "Powerups", oNaveBlindagem);
+	};
+	if (_poder == PODERES.def_espinho)
+	{
+		instance_create_layer( x, y, "Disparos", oNaveEspinho);
+	};
 };
