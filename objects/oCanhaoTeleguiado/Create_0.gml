@@ -1,6 +1,7 @@
 event_inherited();
 tiro_cadencia_max = FPS * 1.5;
 tiro_cadencia = 0;
+if (oNaveFase.cadencia_dobrada) tiro_cadencia_max = (FPS * 1.5) / ((1 / 4) + 1);
 detectando = function()
 {
 	os_controles();

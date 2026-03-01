@@ -1,5 +1,5 @@
 randomise();
-global.tripulacao = [ [0, 0, 0, PODERES.rpr_drenador, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]];//Tripulantes na nave
+global.tripulacao = [ [0, 0, 0, PODERES.eng_eva, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]];//Tripulantes na nave
 global.identidade = 0;//Identidade única dos tripulantes
 enum TRIP
 {
@@ -24,7 +24,7 @@ enum PODERES
 	def_rotativo,
 	eng_cadencia,
 	eng_motor,
-	eng_dash
+	eng_eva
 };
 global.poder_desc =//Descrição dos poderes
 [
@@ -40,7 +40,7 @@ global.poder_desc =//Descrição dos poderes
 	"[c_fuchsia]escudo rotativo-[/] este tripulante é um [c_yellow]explorador espacial experiente[/] e irá levar consigo um escudo que [wave]gira ao redor da nave,[/] a protegendo [wave]de tiros[/].",
 	"[c_orange]resfriamento melhorado-[/] este tripulante é um [c_yellow] engenheiro habilidoso[/] e irá fazer as armas da nave [wave]atirarem mais rápido[/].",
 	"[c_orange]motor extra-[/] este tripulante é um [c_yellow]louco por velocidade[/] e irá [wave]aumentar a velocidade[/] da nave",
-	"[c_orange]munição melhor-[/] este tripulante é um[c_yellow] armeiro renomado[/] e irá permitir que os disparos da nave [wave] destruam os disparos inimigos[/]."
+	"[c_orange]tática evasiva-[/] este tripulante é um[c_yellow] piloto veterano[/] e irá aumentar o [wave]tempo de invencibilidade[/] da nave."
 ];
 #region Lista de nomes
 //Masculinos
@@ -54,13 +54,13 @@ function cria_tripulacao()
 		_id = ++global.identidade,
 		_gen = choose( 0, 1),//0 --- Homem, 1 --- Mulher
 		_nome, _ret, 
-		_poder = irandom_range( PODERES.atk_rotativo, PODERES.eng_dash);
+		_poder = irandom_range( PODERES.atk_rotativo, PODERES.eng_eva);
 	//Impedindo ter os mesmos poderes de tripulantes
 	for (var _i = 0; _i < 4; _i++)
 	{
 		while( global.tripulacao[_i][TRIP.poder] == _poder)
 		{
-			_poder = irandom_range( PODERES.atk_rotativo, PODERES.eng_dash)
+			_poder = irandom_range( PODERES.atk_rotativo, PODERES.eng_eva)
 		};
 	};
 	if (_gen)//Mulher

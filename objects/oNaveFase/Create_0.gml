@@ -27,6 +27,7 @@ tiro_cadencia_max = FPS / 2.5;//Quantidade de disparos
 tiro_cadencia = 0;
 tiro_spr = 0;//Variável de controle para animação
 canhoes_duplos = false;//Determina quando há os canhões do powerup
+cadencia_dobrada = false;//Determina se a velocidade de disparo está mais rápida
 tiro_y_pos =  sprite_get_bbox_top( sNaveParada);
 tiro_adm = function()
 {
@@ -369,5 +370,21 @@ for (var _i = 0; _i < 4; _i++)
 	if (_poder == PODERES.def_rotativo)
 	{
 		instance_create_layer( x, y, "Disparos", oNaveEscudoRotativo);
+	};
+	//Engenharia
+	if (_poder == PODERES.eng_cadencia)
+	{
+		cadencia_dobrada = true;
+		tiro_cadencia_max = (FPS / 2.5) / ((cadencia_dobrada / 4) + 1);
+	};
+	if (_poder == PODERES.eng_motor)
+	{
+		vel *= 1.5;
+		chegada_temp /= 1.5;
+		instance_create_layer( x, y, "Disparos", oNaveMotor);
+	};
+	if (_poder == PODERES.eng_eva)
+	{
+		inv_temp_max *= 3;
 	};
 };

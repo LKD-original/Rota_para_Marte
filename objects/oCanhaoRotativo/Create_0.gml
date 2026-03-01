@@ -4,6 +4,7 @@ image_angle = 90;//Fazendo ele olhar para cima
 giro_dir = .75 * choose( 1, -1);//Direção que vai girar
 tiro_cadencia_max = FPS;
 tiro_cadencia = tiro_cadencia_max;
+if (oNaveFase.cadencia_dobrada) tiro_cadencia_max = (FPS) / ((1 / 4) + 1);
 giro_pausa_max = FPS / 5;//Para de girar após atirar
 giro_pausa = 0;
 atirou = false;
