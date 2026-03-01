@@ -10,7 +10,7 @@
   },
   "defaultScriptType":1,
   "Folders":[
-    {"$GMFolder":"","%Name":"Fonts","folderPath":"folders/Fonts.yy","name":"Fonts","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Fonts","folderPath":"folders/Notes/Fonts.yy","name":"Fonts","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Notes","folderPath":"folders/Notes.yy","name":"Notes","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Frentes de desenvolvimento","folderPath":"folders/Notes/Frentes de desenvolvimento.yy","name":"Frentes de desenvolvimento","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Objects","folderPath":"folders/Objects.yy","name":"Objects","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -135,10 +135,8 @@
   },
   "name":"Entre_Terras",
   "resources":[
-    {"id":{"name":"Font4","path":"fonts/Font4/Font4.yy",},},
-    {"id":{"name":"Font5","path":"fonts/Font5/Font5.yy",},},
-    {"id":{"name":"Font6","path":"fonts/Font6/Font6.yy",},},
     {"id":{"name":"fTexto","path":"fonts/fTexto/fTexto.yy",},},
+    {"id":{"name":"fTextoDesc","path":"fonts/fTextoDesc/fTextoDesc.yy",},},
     {"id":{"name":"fTextoPdr","path":"fonts/fTextoPdr/fTextoPdr.yy",},},
     {"id":{"name":"scribble_fallback_font","path":"fonts/scribble_fallback_font/scribble_fallback_font.yy",},},
     {"id":{"name":"nNavegacao","path":"notes/nNavegacao/nNavegacao.yy",},},
@@ -323,6 +321,7 @@
     {"id":{"name":"sColisao","path":"sprites/sColisao/sColisao.yy",},},
     {"id":{"name":"sColisaoFase","path":"sprites/sColisaoFase/sColisaoFase.yy",},},
     {"id":{"name":"scribble_fallback_bulletpoint","path":"sprites/scribble_fallback_bulletpoint/scribble_fallback_bulletpoint.yy",},},
+    {"id":{"name":"sDescricao","path":"sprites/sDescricao/sDescricao.yy",},},
     {"id":{"name":"sDisparo","path":"sprites/sDisparo/sDisparo.yy",},},
     {"id":{"name":"sEventos","path":"sprites/sEventos/sEventos.yy",},},
     {"id":{"name":"sGerador","path":"sprites/sGerador/sGerador.yy",},},
@@ -349,6 +348,9 @@
     {"id":{"name":"Sprite35","path":"sprites/Sprite35/Sprite35.yy",},},
     {"id":{"name":"Sprite36","path":"sprites/Sprite36/Sprite36.yy",},},
     {"id":{"name":"Sprite46","path":"sprites/Sprite46/Sprite46.yy",},},
+    {"id":{"name":"Sprite48","path":"sprites/Sprite48/Sprite48.yy",},},
+    {"id":{"name":"Sprite49","path":"sprites/Sprite49/Sprite49.yy",},},
+    {"id":{"name":"Sprite50","path":"sprites/Sprite50/Sprite50.yy",},},
     {"id":{"name":"sSequencia","path":"sprites/sSequencia/sSequencia.yy",},},
     {"id":{"name":"sTitulo","path":"sprites/sTitulo/sTitulo.yy",},},
     {"id":{"name":"sTopdown","path":"sprites/sTopdown/sTopdown.yy",},},
@@ -363,8 +365,8 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
-    {"roomId":{"name":"rNavinha","path":"rooms/rNavinha/rNavinha.yy",},},
     {"roomId":{"name":"rNavegacao","path":"rooms/rNavegacao/rNavegacao.yy",},},
+    {"roomId":{"name":"rNavinha","path":"rooms/rNavinha/rNavinha.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

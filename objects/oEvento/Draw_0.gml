@@ -151,6 +151,12 @@ if (tem_estacao)
 	//Barra de carregamento
 	draw_healthbar( _sair_x, _sair_y, _sair_x2 , _sair_y2, _sair_temp, c_white, c_red, c_red, 0, 0, 0);
 	draw_sprite_ext( sUIEstBotao, est_sair_spr, _sair_x, _sair_y, _sair_w, _sair_h, 0, c_white, 1);
+	//Tela de descrição
+	var _desc_w = sprite_get_width( sDescricao) * 5,
+		_desc_h = sprite_get_height( sDescricao) * 2,
+		_desc_x = _caixa_texto_x,
+		_desc_y = _caixa_texto_y - _desc_h;
+	draw_sprite_ext( sDescricao, 0, _desc_x, _desc_y, 5, 2, 0, c_white, 1);
 	#endregion
 	#region Desenhando os textos
 	//Criando as variáveis
@@ -164,7 +170,7 @@ if (tem_estacao)
 	//Informando quem é a nave
 	_txt_nav.starting_format( "fTextoPdr", c_white);
 	_txt_nav.align( fa_center, fa_bottom);
-	_txt_nav.draw( _w / 2, _h - _marg_h - _txt_marg / 2);
+	_txt_nav.draw( _w / 2, _h - _marg_h - _txt_marg);
 	//Desenhando o botão de ação
 	var _modos = ["------", "Expulsar", "Adicionar"],
 		_txt_bot = scribble( _modos[est_botao_acao_mod]),
@@ -178,5 +184,12 @@ if (tem_estacao)
 		_txt_sair.align( fa_center, fa_middle);
 	_txt_sair.draw( lerp( _sair_x, _sair_x2, .5), lerp( _sair_y, _sair_y2, .5) + _y_plus);
 	#endregion
+	//Descrição dos personagens
+	var _string_desc = est_desc_extra + global.poder_desc[est_desc],
+		_txt_desc = scribble( _string_desc),
+		_desc_marg = 20;
+	_txt_desc.starting_format( "fTextoDesc", c_white);
+	_txt_desc.wrap(_desc_w - _desc_marg * 2);
+	_txt_desc.draw( _desc_x + _desc_marg * 1.2, _desc_y + _desc_marg);
 };
 //draw_self();//DEBUG

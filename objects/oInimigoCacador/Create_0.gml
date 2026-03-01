@@ -4,6 +4,9 @@ vel_map = 1;
 canhao_spr = sIniCacadorArma;
 tiro_delay = irandom(FPS/4);
 tiro_temp_max = FPS / 2;
+delay_pers_max = FPS / 2;//Delay pra perseguir o jogador
+delay_pers = delay_pers_max;
+pers_x = oNaveFase.x;//Última posição do jogador
 atira = function( _canhao)
 {
 	if (y + sprite_height < 0) return;
@@ -28,10 +31,16 @@ atira = function( _canhao)
 };
 mover = function()
 {
-	var _dist = point_distance( x, 0, oNaveFase.x, 0),
-		_dir = point_direction( x, 0, oNaveFase.x, 0),
-		_velh = _dist <= vel ? _dist : vel;
-	if (y > oNaveFase.y) _velh = 0;
+	if (delay_pers <= 0)
+	{
+		pers_x = oNaveFase.x;
+		delay_pers = delay_pers_max;
+	};
+	var _dist = point_distance( x, 0, pers_x, 0),
+			_dir = point_direction( x, 0, pers_x, 0),
+			_velh = _dist <= vel ? _dist : vel;
+		if (y > oNaveFase.y) _velh = 0;
+	delay_pers--;
 	velh = lerp( velh, lengthdir_x( _velh, _dir), .25);
 	velv = vel + vel_map;
 	if (y - sprite_height > room_height) instance_destroy();

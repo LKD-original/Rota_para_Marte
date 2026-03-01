@@ -125,9 +125,19 @@ est_confirmar_delay_max = FPS;
 est_sair_spr = 1;//Sprite do botão de sair
 est_sair_temp_max = FPS;
 est_sair_temp = 0;
+est_desc = 0;//Descrição de algum tripulante
+est_desc_extra = "";//Descrição estra de algum tripulante
 for (var _i = 0; _i < 4; _i++)
 {
 	est_tripulantes[_i] = cria_tripulacao();
+	//Impedindo tripulantes repetidos
+	for (var _j = _i - 1; _j >= 0; _j--)
+	{
+		while(est_tripulantes[_j][TRIP.poder] == est_tripulantes[_i][TRIP.poder])
+		{
+			est_tripulantes[_i] = cria_tripulacao();
+		};
+	};
 };
 
 estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
@@ -163,7 +173,7 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 		_est_bot_y2 = (_est_bot_mid + _est_bot_h) - _est_bot_y,
 		//Notificação
 		_not_x = 640,
-		_not_y = 224;
+		_not_y = 112;
 		#endregion
 		//Resetando todos os valores
 		for (var _i = 0; _i < 4; _i++)
@@ -286,6 +296,7 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 						{
 							if (est_botao_nave[_i] == 2)
 							{
+								
 								for (var _j = 0; _j < 4; _j++)//Verificando se este tripulante não é da nave
 								{
 									//Se for da estação, ele só volta
@@ -295,9 +306,9 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 									};
 								};
 								var _not = instance_create_layer( _not_x, _not_y, "Notificacao", oNotificacao);
-								_not.txt = "[c_red]" + global.tripulacao[_i][TRIP.nome] + " saiu da nave."
+								_not.txt = "[c_red]" + global.tripulacao[_i][TRIP.nome] + " saiu da nave.";
 								//Tirando ele efetivamente da nave
-								global.tripulacao[_i] = [0, 0, 0, 0]
+								global.tripulacao[_i] = [0, 0, 0, 0, 0]
 							};
 						}
 						//Zerando o visual dos botões
@@ -324,6 +335,16 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 								array_copy( global.tripulacao[_i], 0, _tripulante, 0, TRIP.total);
 							};
 						}
+						//Diminuo a moral de quem já estava na nave
+						for (var _i = 0; _i < 4; _i++)
+						{
+							var _da_estacao = false;//Quem veio da estação
+							for (var _j = 0; _j < 4; _j++)//Verificando se não estava na estação
+							{
+								if (global.tripulacao[_i][TRIP.identidade] == est_tripulantes[_j][TRIP.identidade]) _da_estacao = true;
+							};
+							if (!_da_estacao) global.tripulacao[_i][TRIP.humor] -= 1;
+						};
 						//Zerando o visual dos botões
 						est_botao_nave = [ 0, 0, 0, 0];
 					break;
@@ -334,6 +355,20 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 		{
 			//Delay de desativação
 			if (est_confirmar_delay > 0) est_confirmar_delay--;
+		};
+		//Verificando se não há um tripulante com 0 de humor
+		var _qtd = 0;//Quantos já foram expulsos
+		for (var _i = 0; _i < 4; _i++)
+		{
+			if (global.tripulacao[_i][TRIP.identidade] != 0 and global.tripulacao[_i][TRIP.humor] <= 0)
+			{
+				_qtd++;//Aumentando a quantidade de expulsos
+				var _not = instance_create_layer( _not_x, _not_y, "Notificacao", oNotificacao);
+				_not.txt = "[c_red]" + global.tripulacao[_i][TRIP.nome] + " saiu da nave por mau humor.";
+				_not.delay_inicial = FPS * (_qtd);
+				//Tirando ele efetivamente da nave
+				global.tripulacao[_i] = [0, 0, 0, 0, 0]
+			};
 		};
 		//Botão de sair
 		est_sair_spr = 1;
@@ -375,5 +410,33 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 				est_sair_temp = 0;
 			};
 		};
+		//Descrição...
+		est_desc = 0;//Zerando
+		est_desc_extra = "";//Sem texto extra
+		if (est_escolhido[0])//Da estação
+		{
+			for (var _i = 0; _i < 4; _i++)
+			{
+				if (est_botao_estacao[_i] == 2)
+				{
+					
+					var _desc = est_tripulantes[_i][TRIP.poder];
+					est_desc = _desc;
+					est_desc_extra = "[c_aqua]Habilidade de " + est_tripulantes[_i][TRIP.nome] + ": ";
+				};
+			};
+		};
+		if (est_escolhido[1])//Da nave
+		{
+				for (var _i = 0; _i < 4; _i++)
+			{
+				if (est_botao_nave[_i] == 2 and global.tripulacao[_i][TRIP.identidade] != 0)
+				{
+					var _desc = global.tripulacao[_i][TRIP.poder];
+					est_desc = _desc;
+					est_desc_extra = "(Moral: " + string(global.tripulacao[_i][TRIP.humor]) + ") [c_aqua]" + global.tripulacao[_i][TRIP.nome] + ": ";//Sem texto extra
+				};
+			};
+		}
 };
 #endregion
