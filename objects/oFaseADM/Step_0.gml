@@ -5,19 +5,26 @@ if (int <= 0 and !obj_concluido)
 	int = int_max;
 };
 int--;
-switch(fase_obj)
+if (global.nave_vida > 0)
 {
-	case 0:
-		fase_tempo--;
-		if (fase_tempo <= 0) obj_concluido = true;
-	break;
-	case 1:
-		if (qtd_inimigos_mortos >= mortos_alvo)	obj_concluido = true;
-	break;
-	case 2:
-		fase_tempo--;
-		if (fase_tempo <= 0 or qtd_inimigos_mortos >= mortos_alvo) obj_concluido = true;
-	break
+	switch(fase_obj)
+	{
+		case 0:
+			fase_tempo--;
+			if (fase_tempo <= 0) obj_concluido = true;
+		break;
+		case 1:
+			if (qtd_inimigos_mortos >= mortos_alvo)	obj_concluido = true;
+		break;
+		case 2:
+			fase_tempo--;
+			if (fase_tempo <= 0 or qtd_inimigos_mortos >= mortos_alvo) obj_concluido = true;
+		break
+	};
+}
+else
+{
+	fim_de_jogo();
 };
 if (obj_concluido and !instance_exists( oInimigoPai))
 {

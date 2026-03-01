@@ -87,3 +87,11 @@ if (fase_obj == 2)
 	_txt3.align( fa_center, fa_top);
 	_txt3.draw( global.lados[0] / 2, 100);	
 };
+//Texto de fim de jogo
+if (global.nave_vida <= 0)
+{
+	var _txt_fim = scribble( "Fim de jogo\npressione qualquer tecla");
+	_txt_fim.starting_format( "fTextoPdr", c_white);
+	_txt_fim.align( fa_center, fa_middle);
+	_txt_fim.draw( room_width / 2, room_height / 2);
+};

@@ -17,4 +17,5 @@ enum FASE
 //Funções de save
 global.nivel = 0;//Determina o nivel do jogador no mapa global(Spawna na estação)
 global.pos = [ 64, 608]//Últimas posições da nave no mapa mundi
+global.pos_respawn = [[ 64, 608]];//Posições para renascer
 global.passado = [[],[]];//Últimas fases passadas, ajustada pelo nivel

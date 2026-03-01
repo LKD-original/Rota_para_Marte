@@ -47,11 +47,15 @@ adm_de_geracao = function()
 			case FASE.asteroide: 
 			fase_lim = [GERA.asteroide_inicio, GERA.asteroide_fim]; 
 			fase_obj = 0;
-			mortos_alvo = 30;
 			fase_tempo_max = FPS * 30;
 			fase_tempo = fase_tempo_max;
 			break;
-			case FASE.asteroide_grande: fase_lim = [GERA.asteroide_g_inicio, GERA.asteroide_g_fim]; fase_obj = 0; break;
+			case FASE.asteroide_grande: 
+			fase_lim = [GERA.asteroide_g_inicio, GERA.asteroide_g_fim]; 
+			fase_obj = 0;
+			fase_tempo_max = FPS * 40;
+			fase_tempo = fase_tempo_max
+			break;
 		};
 		ja_gerou = true;
 	};
@@ -228,3 +232,19 @@ fase_tempo = fase_tempo_max;
 obj_concluido = false;//Determina se o objetivo foi ou não concuído
 //Gerando
 adm_de_geracao();
+//Resetando o jogo
+fim_de_jogo = function()
+{
+	if (keyboard_check_released(vk_anykey) or mouse_check_button_released(mb_any))
+	{
+		transicao_de_fase_cria( gSaida, gEntrada, rNavegacao, oCamera);
+		//Resetando níveis
+		global.passado[global.nivel] = [];
+		global.nave_vida = global.nave_vida_max;
+		//Resetando tripulantes
+		global.tripulacao = [ [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]];//Tripulantes na nave
+		global.identidade = 0;//Identidade única dos tripulantes
+		//Voltando para o começo se estiver no nivel 1
+		if (global.nivel <= 0) global.pos =  [ 64, 608];
+	};
+};

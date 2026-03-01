@@ -262,7 +262,6 @@ for (var _i = 0; _i < 4; _i++)
 		};
 	};
 };
-
 estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 {
 	os_controles();
@@ -562,4 +561,5 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 			};
 		}
 };
+if (estacao) array_push(global.pos_respawn, [x, y])
 #endregion
