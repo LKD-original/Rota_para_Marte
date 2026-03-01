@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Menu",
-    "path":"folders/Sprites/Menu.yy",
+    "name":"MenuPrincipal",
+    "path":"folders/Sprites/Menu/MenuPrincipal.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

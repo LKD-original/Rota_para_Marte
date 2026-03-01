@@ -180,7 +180,7 @@
   "name":"fTextoDesc",
   "parent":{
     "name":"Fonts",
-    "path":"folders/Notes/Fonts.yy",
+    "path":"folders/Fonts.yy",
   },
   "pointRounding":0,
   "ranges":[
