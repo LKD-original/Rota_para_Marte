@@ -7,12 +7,9 @@ enum FASE
 {
 	asteroide,
 	asteroide_grande,
-	asteroide_misturado,
 	frota_inimiga,
-	guerra,
 	ataque,
-	perseguicao,
-	boss
+	perseguicao
 };
 //Funções de save
 global.nivel = 0;//Determina o nivel do jogador no mapa global(Spawna na estação)

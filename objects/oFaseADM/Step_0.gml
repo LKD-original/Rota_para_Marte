@@ -1,3 +1,7 @@
+if (keyboard_check_pressed( vk_enter)) show_error( global.informacao, false);
+fase_tempo = fase_tempo_max;
+qtd_inimigos_mortos = 0;
+exit;
 if (int <= 0 and !obj_concluido)
 {
 	adm_de_geracao();
@@ -35,4 +39,4 @@ if (obj_concluido and !instance_exists( oInimigoPai))
 	};
 	transicao_de_fase_cria( gSaida, gEntrada, rNavegacao, oCamera);
 };
-//if (keyboard_check_pressed( vk_enter)) show_error( global.informacao, false);
+

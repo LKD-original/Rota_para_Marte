@@ -33,4 +33,11 @@ maquina_de_estados = function()
 		case "mover": mover(); atira( canhao_spr); break;
 		case "morte": estado_morte(); break;
 	};
+	if (global.fase_tipo == FASE.ataque)
+	{
+		if (y >= -ystart)
+		{
+			velv = 0;
+		};
+	};
 };

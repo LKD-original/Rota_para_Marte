@@ -31,20 +31,30 @@ atira = function( _canhao)
 };
 mover = function()
 {
-	if (delay_pers <= 0)
+	if (y > 0)
 	{
-		pers_x = oNaveFase.x;
-		//Dando imprecisão
-		pers_x += irandom(60) * choose(1, -1)
-		delay_pers = delay_pers_max;
+		if (delay_pers <= 0)
+		{
+			pers_x = oNaveFase.x;
+			//Dando imprecisão
+			pers_x += irandom(60) * choose(1, -1)
+			delay_pers = delay_pers_max;
+		};
+		var _dist = point_distance( x, 0, pers_x, 0),
+				_dir = point_direction( x, 0, pers_x, 0),
+				_velh = _dist <= vel ? _dist : vel;
+			if (y > oNaveFase.y) _velh = 0;
+		delay_pers--;
+		velh = lerp( velh, lengthdir_x( _velh, _dir), .25);
+		if (place_meeting( x + velh, y, oInimigoCacador)) velh = -velh;
 	};
-	var _dist = point_distance( x, 0, pers_x, 0),
-			_dir = point_direction( x, 0, pers_x, 0),
-			_velh = _dist <= vel ? _dist : vel;
-		if (y > oNaveFase.y) _velh = 0;
-	delay_pers--;
-	velh = lerp( velh, lengthdir_x( _velh, _dir), .25);
 	velv = vel + vel_map;
-	if (place_meeting( x + velh, y, oInimigoCacador)) velh = -velh;
+	if (global.fase_tipo == FASE.ataque)
+	{
+		if (y >= -ystart)
+		{
+			velv = 0;
+		};
+	};
 	if (y - sprite_height > room_height) instance_destroy();
 };

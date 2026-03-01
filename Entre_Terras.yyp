@@ -421,9 +421,9 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
+    {"roomId":{"name":"rNavinha","path":"rooms/rNavinha/rNavinha.yy",},},
     {"roomId":{"name":"rNavegacao","path":"rooms/rNavegacao/rNavegacao.yy",},},
     {"roomId":{"name":"rMenu","path":"rooms/rMenu/rMenu.yy",},},
-    {"roomId":{"name":"rNavinha","path":"rooms/rNavinha/rNavinha.yy",},},
     {"roomId":{"name":"rConfiguracao","path":"rooms/rConfiguracao/rConfiguracao.yy",},},
     {"roomId":{"name":"rCreditos","path":"rooms/rCreditos/rCreditos.yy",},},
   ],

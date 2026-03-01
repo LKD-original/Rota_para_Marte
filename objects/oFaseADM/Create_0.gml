@@ -29,6 +29,30 @@ enum GERA
 	asteroide_g_08,
 	asteroide_g_09,
 	asteroide_g_fim,//22
+	//Frota inimiga
+	frota_ini_inicio,//23
+	frota_ini_01,
+	frota_ini_02,
+	frota_ini_03,
+	frota_ini_04,
+	frota_ini_05,
+	frota_ini_06,
+	frota_ini_07,
+	frota_ini_08,
+	frota_ini_09,
+	frota_ini_fim,//33
+	//Ataque inimigo
+	ataque_inicio,//34
+	ataque_01,
+	ataque_02,
+	ataque_03,
+	ataque_04,
+	ataque_05,
+	ataque_06,
+	ataque_07,
+	ataque_08,
+	ataque_09,
+	ataque_fim,//45
 	tamanho
 };
 gera_tipo = 0;
@@ -36,6 +60,7 @@ obj_gera = [];//Objetos a gerar
 ult_gera = [ 0, 0, 0, 0, 0];//Últimos 3 objetos (evita repetição)
 fase_lim = [0, 0];//Determina os limites da geração de acordo com o tipo de fase
 ja_gerou = false;//Se eu já gerei a fase, não a gero de novo
+global.fase_tipo = FASE.ataque;
 adm_de_geracao = function()
 {
 	#region FASE
@@ -52,6 +77,12 @@ adm_de_geracao = function()
 			break;
 			case FASE.asteroide_grande: 
 			fase_lim = [GERA.asteroide_g_inicio, GERA.asteroide_g_fim]; 
+			fase_obj = 0;
+			fase_tempo_max = FPS * 40;
+			fase_tempo = fase_tempo_max
+			break;
+			case FASE.frota_inimiga: 
+			fase_lim = [GERA.frota_ini_inicio, GERA.frota_ini_fim]; 
 			fase_obj = 0;
 			fase_tempo_max = FPS * 40;
 			fase_tempo = fase_tempo_max
@@ -211,6 +242,52 @@ adm_de_geracao = function()
 			obj_gera = [ [ oAsteroideG,832,-64 ],[ oAsteroideG,704,-192 ],[ oAsteroideG,576,-576 ],[ oAsteroideG,832,-192 ],[ oAsteroideG,576,-320 ],[ oAsteroideG,832,-320 ],[ oAsteroideG,448,-448 ],[ oAsteroideG,576,-448 ],[ oAsteroideG,832,-576 ],[ oAsteroideG,704,-448 ],[ oAsteroideG,832,-448 ],[ oAsteroideG,704,-320 ],[ oAsteroideG,704,-576 ],[ oAsteroideG,704,-704 ],[ oAsteroideG,832,-704 ],[ oAsteroideG,832,-832 ] ];
 			int_max = FPS * 6;
 		break;
+		#endregion
+		#region Frota inimiga
+		case GERA.frota_ini_inicio:
+			obj_gera = [ [ oInimigoPassa,416,-64 ],[ oInimigoPassa,864,-64 ],[ oInimigoPassa,480,-256 ],[ oInimigoPassa,800,-256 ],[ oInimigoPassa,608,-384 ],[ oInimigoPassa,672,-384 ],[ oInimigoKamikaze,640,-480 ] ];
+			int_max = FPS * 3;
+		break;
+		case GERA.frota_ini_01:
+			obj_gera = [ [ oInimigoPassa,416,-64 ],[ oInimigoPassa,480,-64 ],[ oInimigoPassa,544,-64 ],[ oInimigoPassa,864,-64 ],[ oInimigoPassa,800,-64 ],[ oInimigoPassa,736,-64 ],[ oInimigoPassa,576,-416 ],[ oInimigoPassa,640,-416 ],[ oInimigoPassa,704,-416 ],[ oInimigoPassa,512,-480 ],[ oInimigoPassa,448,-544 ],[ oInimigoPassa,768,-480 ],[ oInimigoPassa,832,-544 ],[ oInimigoCacador,448,-600 ],[ oInimigoCacador,832,-600 ] ]
+			int_max = FPS * 6;
+		break;
+		case GERA.frota_ini_02:
+			obj_gera = [ [ oInimigoKamikaze,448,-160 ],[ oInimigoKamikaze,832,-160 ],[ oInimigoPatrulha,608,-96 ],[ oInimigoPatrulha,672,-96 ],[ oInimigoPatrulha,448,-672 ],[ oInimigoPatrulha,512,-736 ],[ oInimigoPatrulha,832,-672 ],[ oInimigoPatrulha,768,-736 ],[ oInimigoKamikaze,640,-672 ] ];
+			int_max = FPS * 6;
+		break;
+		case GERA.frota_ini_03:
+			obj_gera = [ [ oInimigoKamikaze,448,-96 ],[ oInimigoKamikaze,832,-320 ],[ oInimigoKamikaze,640,-576 ],[ oInimigoKamikaze,416,-832 ],[ oInimigoKamikaze,832,-832 ],[ oInimigoKamikaze,576,-1152 ],[ oInimigoKamikaze,640,-1152 ] ];
+			int_max = FPS * 4;
+		break
+		case GERA.frota_ini_04:
+			obj_gera = [ [ oInimigoPassa,416,-96 ],[ oInimigoPassa,480,-96 ],[ oInimigoPassa,544,-96 ],[ oInimigoPassa,608,-96 ],[ oInimigoPassa,672,-96 ],[ oInimigoPassa,736,-96 ],[ oInimigoPassa,800,-96 ],[ oInimigoPassa,864,-96 ],[ oInimigoPatrulha,448,-160 ],[ oInimigoPatrulha,832,-160 ] ]
+			int_max = FPS * 4;
+		break
+		case GERA.frota_ini_05:
+			obj_gera = [ [ oInimigoPatrulha,416,-96 ],[ oInimigoPatrulha,480,-192 ],[ oInimigoPatrulha,576,-96 ],[ oInimigoPatrulha,800,-192 ],[ oInimigoPatrulha,640,-192 ],[ oInimigoPatrulha,736,-96 ],[ oInimigoPatrulha,864,-96 ]];
+			int_max = FPS * 4;
+		break
+		case GERA.frota_ini_06:
+			obj_gera = [ [ oInimigoPassa,608,-224 ],[ oInimigoPassa,608,-160 ],[ oInimigoPassa,672,-160 ],[ oInimigoPassa,672,-96 ],[ oInimigoPassa,608,-96 ],[ oInimigoPassa,672,-224 ],[ oInimigoPassa,608,-288 ],[ oInimigoPassa,672,-288 ],[ oInimigoPassa,608,-352 ],[ oInimigoPassa,672,-352 ],[ oInimigoPassa,608,-416 ],[ oInimigoPassa,672,-416 ],[ oInimigoCacador,800,-192 ],[ oInimigoCacador,480,-192 ]];
+			int_max = FPS * 7;
+		break
+		case GERA.frota_ini_07:
+			obj_gera = [ [ oInimigoPassa,832,-96 ],[ oInimigoPassa,832,-160 ],[ oInimigoPassa,832,-224 ],[ oInimigoPassa,832,-288 ],[ oInimigoPassa,832,-352 ],[ oInimigoPassa,832,-416 ],[ oInimigoPassa,448,-416 ],[ oInimigoPassa,448,-352 ],[ oInimigoPassa,448,-288 ],[ oInimigoPassa,448,-224 ],[ oInimigoPassa,448,-160 ],[ oInimigoPassa,448,-96 ],[ oInimigoKamikaze,640,-256 ] ];
+			int_max = FPS * 5;
+		break
+		case GERA.frota_ini_08:
+			obj_gera = [ [ oInimigoCacador,448,-128 ],[ oInimigoCacador,832,-128 ],[ oInimigoCacador,640,-288 ],[ oInimigoCacador,544,-576 ],[ oInimigoCacador,736,-576 ] ];
+			int_max = FPS * 7;
+		break
+		case GERA.frota_ini_09:
+			obj_gera = [ [ oInimigoPassa,640,-96 ],[ oInimigoPatrulha,640,-160 ],[ oInimigoPatrulha,416,-256 ],[ oInimigoPassa,416,-192 ],[ oInimigoPassa,864,-192 ],[ oInimigoPatrulha,864,-256 ],[ oInimigoPassa,704,-352 ],[ oInimigoPassa,768,-352 ],[ oInimigoPatrulha,704,-416 ],[ oInimigoPatrulha,768,-416 ],[ oInimigoPassa,576,-480 ],[ oInimigoPassa,512,-480 ],[ oInimigoPatrulha,576,-544 ],[ oInimigoPatrulha,512,-544 ]];
+			int_max = FPS * 6;
+		break
+		case GERA.frota_ini_fim:
+			obj_gera = [ [ oInimigoPatrulha,416,-96 ],[ oInimigoPatrulha,800,-96 ],[ oInimigoPatrulha,512,-96 ],[ oInimigoPatrulha,704,-96 ],[ oInimigoPatrulha,608,-96 ],[ oInimigoCacador,640,-192 ],[ oInimigoPatrulha,480,-352 ],[ oInimigoPatrulha,576,-352 ],[ oInimigoPatrulha,672,-352 ],[ oInimigoPatrulha,768,-352 ],[ oInimigoPatrulha,864,-352 ],[ oInimigoCacador,672,-448 ] ];
+			int_max = FPS * 6;
+		break
 		#endregion
 	};
 	#endregion
