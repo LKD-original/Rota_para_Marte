@@ -22,8 +22,7 @@
   "height":58,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"a4acbb4d-f1f8-403e-85cb-4d94dab5f260","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"a4acbb4d-f1f8-403e-85cb-4d94dab5f260","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
-    {"$GMImageLayer":"","%Name":"bfa277ca-c8b5-4612-855f-21c8ea789eb2","blendMode":0,"displayName":"Layer 2","isLocked":false,"name":"bfa277ca-c8b5-4612-855f-21c8ea789eb2","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"7686bf69-3dfd-4966-a50b-e02178a97d6c","blendMode":0,"displayName":"Layer 2","isLocked":false,"name":"7686bf69-3dfd-4966-a50b-e02178a97d6c","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"sNaveMovendo",
   "nineSlice":null,
