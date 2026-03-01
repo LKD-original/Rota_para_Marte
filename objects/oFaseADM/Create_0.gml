@@ -1,6 +1,6 @@
 int_pdr = FPS * 5;//Intervalo padrão entre as gerações
 int_max = FPS * 5;//Intervalo entre as gerações
-int = int_max;
+int = int_max / 2;
 inst_det = function( _inst) {};//Detalhes específicos de uma função
 enum GERA
 {
@@ -35,24 +35,33 @@ gera_tipo = 0;
 obj_gera = [];//Objetos a gerar
 ult_gera = [ 0, 0, 0, 0, 0];//Últimos 3 objetos (evita repetição)
 fase_lim = [0, 0];//Determina os limites da geração de acordo com o tipo de fase
-global.fase_tipo = FASE.asteroide;
+ja_gerou = false;//Se eu já gerei a fase, não a gero de novo
 adm_de_geracao = function()
 {
 	#region FASE
-	switch(global.fase_tipo)
+	if (!ja_gerou)
 	{
-		case FASE.asteroide: fase_lim = [GERA.asteroide_inicio, GERA.asteroide_fim]; break;
-		case FASE.asteroide_grande: fase_lim = [GERA.asteroide_g_inicio, GERA.asteroide_g_fim]; break;
+		
+		switch(global.fase_tipo)
+		{
+			case FASE.asteroide: 
+			fase_lim = [GERA.asteroide_inicio, GERA.asteroide_fim]; 
+			fase_obj = 0; 
+			fase_tempo_max = FPS * 30;
+			fase_tempo = fase_tempo_max;
+			break;
+			case FASE.asteroide_grande: fase_lim = [GERA.asteroide_g_inicio, GERA.asteroide_g_fim]; fase_obj = 0; break;
+		};
+		ja_gerou = true;
 	};
-	show_debug_message( fase_lim);
 	//Gerando de acordo com a fase
 	gera_tipo = irandom_range( fase_lim[0], fase_lim[1]);
 	if (fase_lim[0] != 0 or fase_lim[1] != 0)
 	{
-		/*while(array_contains( ult_gera, gera_tipo))//Diminuindo a repetição
+		while(array_contains( ult_gera, gera_tipo))//Diminuindo a repetição
 		{
 			gera_tipo = irandom_range( fase_lim[0], fase_lim[1]);
-		};*/
+		};
 	};
 	array_push( ult_gera, gera_tipo);
 	if (array_length( ult_gera) > 5) array_shift( ult_gera)
@@ -209,6 +218,12 @@ gera_inimigo = function()
 		inst_det( _inst);
 	};
 };
-adm_de_geracao();
 //Progressão de fase
+fase_obj = 0;//Objetivo da fase (0 --- tempo | 1 --- eliminar inimigos | 2 --- as duas opções)
 qtd_inimigos_mortos = 0;//Quantidade de inimigos mortos na sala
+mortos_alvo = 0;//Quantidade de inimigos mortos para sair da sala
+fase_tempo_max = FPS * 60;//Quanto tempo o jogador precisa sobreviver para passar de sala
+fase_tempo = fase_tempo_max;
+obj_concluido = false;//Determina se o objetivo foi ou não concuído
+//Gerando
+adm_de_geracao();

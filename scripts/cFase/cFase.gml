@@ -2,7 +2,7 @@ global.informacao = [];//É para
 global.lados = [];//Os lados da fase, respectivamente esquerda e direita
 global.nave_vida_max = 4;
 global.nave_vida = global.nave_vida_max;//global.nave_vida_max;
-global.fase_tipo = -1;//Determina o tipo de fase
+global.fase_tipo = 0;//Determina o tipo de fase
 enum FASE 
 {
 	asteroide,

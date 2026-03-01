@@ -43,3 +43,27 @@ if (instance_exists( oNaveFase))//Desenhando informações da nave
 		draw_sprite_stretched( sNavePitstopInter, 1,  _nave_x - _nave_w - _bar_marg + _x_plus, _nave_y - _mold_h / 2 - (_nave_h * 3), _nave_w + _bar_marg, (_nave_h * 4) + _mold_h)
 	};
 };
+//Desenhando os objetivos da fase
+var _txt = scribble( "Objetivo:");
+	_txt.starting_format("fTextoPdr", c_white);
+	_txt.align( fa_center, fa_top);
+	_txt.draw( global.lados[0] / 2, 20);
+if (fase_obj == 0 or fase_obj == 2)
+{
+	var _larg = 80,
+		_temp = (fase_tempo_max - fase_tempo) / fase_tempo_max * 100;
+	draw_healthbar( global.lados[0] / 2 - _larg, 50, global.lados[0] / 2 + _larg, 70, _temp, c_black, c_green, c_lime, 0, true, false);
+	var _txt2 = scribble( "[c_green]Sobreviva");
+	_txt2.starting_format("fTextoPdr", c_white);
+	_txt2.align( fa_center, fa_top);
+	_txt2.draw( global.lados[0] / 2, 70);
+};
+if (fase_obj == 1)
+{
+	var _qtd = qtd_inimigos_mortos,
+		_qtd_total = mortos_alvo,
+		_txt2 = scribble( string(_qtd) + "|" + string(_qtd_total) + "\n[c_red]Derrote");
+	_txt2.starting_format("fTextoPdr", c_white);
+	_txt2.align( fa_center, fa_top);
+	_txt2.draw( global.lados[0] / 2, 50);
+};

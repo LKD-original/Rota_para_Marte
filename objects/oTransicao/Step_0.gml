@@ -10,7 +10,7 @@ if (layer_sequence_exists( seq_layer, saida))
 //Entrada
 if (cria_entrada)
 {
-	if (instance_exists( alvo))
+	if (instance_exists(alvo))
 	{
 		alarm[1] = 1;
 		cria_entrada = false;

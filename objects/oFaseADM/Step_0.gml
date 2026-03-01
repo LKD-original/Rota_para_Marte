@@ -1,8 +1,28 @@
-if (int <= 0)
+if (int <= 0 and !obj_concluido)
 {
 	adm_de_geracao();
 	gera_inimigo();
 	int = int_max;
 };
 int--;
-if (keyboard_check_pressed( vk_enter)) show_error( global.informacao, false);
+switch(fase_obj)
+{
+	case 0:
+		fase_tempo--;
+		if (fase_tempo <= 0) obj_concluido = true;
+	break;
+	case 1: 
+	break;
+	case 2:
+	break
+};
+if (obj_concluido and !instance_exists( oInimigoPai))
+{
+	if (oNaveFase.estado != "morte")
+	{
+		oNaveFase.estado = "animacao";
+		oNaveFase.chegada_temp = FPS * 2;
+	};
+	transicao_de_fase_cria( gSaida, gEntrada, rNavegacao, oCamera);
+};
+//if (keyboard_check_pressed( vk_enter)) show_error( global.informacao, false);
