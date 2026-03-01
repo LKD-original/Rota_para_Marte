@@ -1,5 +1,5 @@
 randomise();
-global.tripulacao = [ [0, 0, 0, PODERES.eng_eva, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]];//Tripulantes na nave
+global.tripulacao = [ [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]];//Tripulantes na nave
 global.identidade = 0;//Identidade única dos tripulantes
 enum TRIP
 {
@@ -76,3 +76,5 @@ function cria_tripulacao()
 	array_push( _inf, _id, _nome, _ret, _poder, 3);
 	return _inf;
 };
+global.tripulacao[1] = cria_tripulacao();
+global.tripulacao[0] = cria_tripulacao();

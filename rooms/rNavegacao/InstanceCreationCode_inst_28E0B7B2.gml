@@ -1,0 +1,1 @@
+texto_cria_rapido(0);

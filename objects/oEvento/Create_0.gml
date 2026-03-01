@@ -31,9 +31,10 @@ texto_atual = 0;//Define em qual texto estou
 maquina_de_escrever = scribble_typist().in( 1, 2);
 #endregion
 numa_opcao = 0;//Determina em qual opção está o mouse(0 --- nenhum, 1 --- botão A, 2 --- botão B)
-ativacao_max = FPS/4;
+ativacao_max = FPS/8;
 ativacao = 0;
 ativado = 0;//Determina qual botão foi ativado
+tripulacao = [];//Tripulantes afetado com alguma decisão
 acao_a = function()//O que o botão A ou ÚNICO fazem
 {
 };
@@ -105,10 +106,123 @@ texto_adm = function()
 				case 1: acao_a() break;
 				case 2: acao_b() break;
 			};
+			//resetando a ação
+			ativado = false;
+			ativacao = 0;
 			//Me destruindo se já passei de todas as opções
 			if (array_length( textos) <= texto_atual) instance_destroy();
 		};
 		ativacao--;
+	};
+};
+//Cria textos já pronto com o nível de intensidade da briga
+texto_cria_rapido = function()
+{
+	//Contando os tripulantes
+	var _qtd = 0,
+		_tripulantes = [[], [], [], []];//0 --- Nome; 1 --- Id
+	for (var _i = 0; _i < 4; _i++)
+	{
+		if (global.tripulacao[_i][0] != 0) 
+		{
+			array_push(_tripulantes[_qtd], global.tripulacao[_i][TRIP.nome], global.tripulacao[_i][TRIP.identidade], global.tripulacao[_i][TRIP.humor]);
+			array_shuffle( _tripulantes);
+			_qtd++;
+		};
+	};
+	_qtd = clamp( _qtd, 0, 2);
+	//Definindo os textos
+	switch( _qtd)
+	{
+		case 1:
+			var _trip_nome = "[c_yellow]" + _tripulantes[0][0] + "[/]",
+				_txt = [ [_trip_nome + " está se setindo só.", "Prosseguir."],
+						 ////////////////////////////////////////////////////////////////////
+						 [_trip_nome + " sente falta de outras pessoas.", "Prosseguir."],
+						 ////////////////////////////////////////////////////////////////////
+						 [_trip_nome + " conversa com um brinquedo de astrounauta. " +  _trip_nome + " está se sentindo só.", "Prosseguir"]],
+				_txt2 = [_trip_nome + "[c_red] perdeu 1 [/]de moral.", "Ok"],
+				_ind = irandom(array_length( _txt) - 1);
+		textos = [ _txt[_ind], _txt2];
+		tripulacao = _tripulantes[0][1]
+		acao_a = function()
+		{
+			//Identificando o tripulante
+			if (texto_atual <= 0) 
+			{
+				for ( var _i = 0; _i < 4; _i++)
+				{
+					if (global.tripulacao[_i][TRIP.identidade] == tripulacao)
+					{
+						global.tripulacao[_i][TRIP.humor]--;
+						break;
+					};
+				};
+			};
+			texto_atual++;
+		};
+		break;
+		case 2:
+			var _pers_1 = "[c_yellow]" + _tripulantes[0][0] + "[/]",
+				_pers_2 = "[c_yellow]" + _tripulantes[1][0] + "[/]",
+				_briga = "[wave][c_orange]Desentendimento: [/]",
+				_txt = [ [ _briga +  _pers_1 + " disse que o correto é biscoito, mas " + _pers_2 + " disse que o certo é bolacha.", "Bolacha!", "Biscoito!"],
+						 //////////////////////////////////////////////////////////////////////////////////////
+						 [ _briga + _pers_1 + " disse que o lado certo do papel higiénico é para fora, mas " + _pers_2 + " está dizendo que isso o certo é pra dentro.", "Pra dentro!", "Pra fora!"],
+						 //////////////////////////////////////////////////////////////////////////////////////
+						 [ _briga + _pers_1 + " está reclamando com " + _pers_2 + " por ter colocado o arroz por cima do feijão, dizendo que o certo é o feijão em cima.", "O arroz em cima!", "O feijão em cima!"]],
+				_txt2 = [_pers_2 + " [c_aqua]ganhou 1[/] de moral, mas " + _pers_1 + "[c_red] perdeu 1[/] de moral.", "Ok"],
+				_txt3 = [_pers_1 + " [c_aqua]ganhou 1[/] de moral, mas " + _pers_2 + "[c_red] perdeu 1[/] de moral.", "Ok"],
+				_ind = irandom(2)
+				textos = [_txt[irandom(2)], _txt2, _txt3];
+				tripulacao = [ _tripulantes[0][1],  _tripulantes[1][1]]
+				acao_a = function()
+				{
+					if  (texto_atual <= 0)
+					{
+						texto_atual = 2;
+						for ( var _i = 0; _i < 4; _i++)
+						{
+							if (global.tripulacao[_i][TRIP.identidade] == tripulacao[0])
+							{
+								
+								global.tripulacao[_i][TRIP.humor]--;
+								global.tripulacao[_i][TRIP.humor] = clamp( global.tripulacao[_i][TRIP.humor] , 0, 5);
+							};
+							if (global.tripulacao[_i][TRIP.identidade] == tripulacao[1])
+							{
+								global.tripulacao[_i][TRIP.humor]++;
+							};
+						};
+					};
+					else instance_destroy();
+				};
+				acao_b = function()
+				{
+					if  (texto_atual <= 0) 
+					{
+						texto_atual = 1;
+						for ( var _i = 0; _i < 4; _i++)
+						{
+							if (global.tripulacao[_i][TRIP.identidade] == tripulacao[0])
+							{
+								
+								global.tripulacao[_i][TRIP.humor]++;
+								global.tripulacao[_i][TRIP.humor] = clamp( global.tripulacao[_i][TRIP.humor] , 0, 5);
+							};
+							if (global.tripulacao[_i][TRIP.identidade] == tripulacao[1])
+							{
+								global.tripulacao[_i][TRIP.humor]--;
+							};
+						};
+					};
+					else instance_destroy();
+				};
+		break;
+		case 3:
+		break;
+		case 4:
+		break;
 	};
 };
 #endregion
@@ -422,7 +536,7 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 					
 					var _desc = est_tripulantes[_i][TRIP.poder];
 					est_desc = _desc;
-					est_desc_extra = "(-1 moral geral) [c_aqua]" + est_tripulantes[_i][TRIP.nome] + ": ";
+					est_desc_extra = "(Custa 1 de moral) [c_aqua]" + est_tripulantes[_i][TRIP.nome] + ": ";
 				};
 			};
 		};

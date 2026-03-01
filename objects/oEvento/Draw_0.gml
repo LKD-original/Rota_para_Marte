@@ -76,6 +76,20 @@ if (tem_texto)
 		_txt_b.wrap( _opcao_b_w - _txt_margw);
 		_txt_b.draw( _opcao_b_x + _opcao_b_w / 2, _opcao_b_y + _opcao_b_h / 2 + 4);
 	};
+	//Desenhando a moral
+	var _trip_qtd = 0;
+	for (var _i = 0; _i < 4; _i++)
+	{
+		if (global.tripulacao[_i][TRIP.identidade] != 0)
+		{
+			var _frase = global.tripulacao[_i][TRIP.nome] + ": " + string(global.tripulacao[_i][TRIP.humor]),
+				_txt_trip = scribble( _frase);
+				_txt_trip.starting_format( "fTextoPdr", c_white);
+				_txt_trip.align( fa_bottom, fa_right);
+				_txt_trip.draw( room_width - 40,  room_height - 40 - (30 * _trip_qtd));
+				_trip_qtd++;
+		};
+	};
 	#endregion
 }
 if (tem_estacao)
