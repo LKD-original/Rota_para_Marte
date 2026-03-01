@@ -31,8 +31,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"Powerups",
-    "path":"folders/Sprites/Fase/Aliados/Nave/Powerups.yy",
+    "name":"Canhões",
+    "path":"folders/Sprites/Fase/Aliados/Nave/Canhões.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

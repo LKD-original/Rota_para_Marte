@@ -28,8 +28,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"Nave",
-    "path":"folders/Sprites/Fase/Aliados/Nave.yy",
+    "name":"Tiros",
+    "path":"folders/Sprites/Fase/Aliados/Nave/Tiros.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

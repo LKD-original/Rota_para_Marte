@@ -37,6 +37,22 @@ tiro_adm = function()
 		_tiro.direction = 90;
 		_tiro.image_angle = 90;
 		_tiro.speed = 16;
+		#region TIRO EXTRA
+		for (var _i = 0; _i < 4; _i++)
+		{
+			if (global.tripulacao[_i][TRIP.poder] == PODERES.atk_duplo)
+			{
+				for (var _j = 0; _j < 2; _j++)
+				{
+					var _ang = _j ? 15 : -15,
+						_tiro_extra = instance_create_layer( x - sign(_ang) * 12, y - tiro_y_pos + 16, layer, oDisparo);
+					_tiro_extra.direction = 90 + _ang;
+					_tiro_extra.image_angle = 90 + _ang;
+					_tiro_extra.speed = 16;
+				};
+			};
+		};
+		#endregion
 		tiro_cadencia = tiro_cadencia_max;//Resetando o timer
 		tiro_spr = y;
 	};
@@ -292,3 +308,16 @@ maquina_de_estados = function()
 //Posicionando o jogador no grid
 x = floor(x / grid) * grid;
 y = floor(y / grid) * grid;
+//Ativando os powerups
+for (var _i = 0; _i < 4; _i++)
+{
+	var _poder = global.tripulacao[_i][TRIP.poder];
+	if (_poder == PODERES.atk_rotativo)
+	{
+		instance_create_layer( x, y, "Powerups", oCanhaoRotativo);
+	};
+	if (_poder == PODERES.atk_teleguiado)
+	{
+		instance_create_layer( x, y, "Disparos", oCanhaoTeleguiado);
+	};
+};

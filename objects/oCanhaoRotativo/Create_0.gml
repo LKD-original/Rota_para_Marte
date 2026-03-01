@@ -6,6 +6,7 @@ tiro_cadencia_max = FPS;
 tiro_cadencia = tiro_cadencia_max;
 giro_pausa_max = FPS / 5;//Para de girar após atirar
 giro_pausa = 0;
+atirou = false;
 detectando = function()
 {
 	var _col = collision_line( x, y, x + lengthdir_x( alcance, image_angle), y + lengthdir_y( alcance, image_angle), oInimigoPai, false, true);
@@ -21,6 +22,7 @@ detectando = function()
 		//Giro
 		giro_dir = -giro_dir;
 		giro_pausa = giro_pausa_max;
+		atirou = true;
 	};
 	tiro_cadencia--;
 	if (giro_pausa <= 0)
@@ -28,4 +30,16 @@ detectando = function()
 		image_angle += giro_dir;
 	};
 	giro_pausa--;
+};
+tiro_spr = function()
+{
+	if (atirou or image_index >= 1)
+	{
+		image_speed = 1;
+		if (image_index >= 1) atirou = false
+	}
+	else
+	{
+		image_speed = 0;
+	};
 };

@@ -10,8 +10,8 @@
   "name":"oDisparo",
   "overriddenProperties":[],
   "parent":{
-    "name":"Aliados",
-    "path":"folders/Objects/Fase/Aliados.yy",
+    "name":"Disparos",
+    "path":"folders/Objects/Fase/Aliados/Disparos.yy",
   },
   "parentObjectId":null,
   "persistent":false,

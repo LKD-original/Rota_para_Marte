@@ -31,8 +31,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"Nave",
-    "path":"folders/Sprites/Fase/Aliados/Nave.yy",
+    "name":"Canhões",
+    "path":"folders/Sprites/Fase/Aliados/Nave/Canhões.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -8,4 +8,6 @@ destruicao = function()//Me destruindo ao colidir com alguém
 		//Destruindo o objeto
 		instance_destroy();
 	};
+	//Saindo da room
+	if (x < global.lados[0] or x > global.lados[1]) instance_destroy();
 };

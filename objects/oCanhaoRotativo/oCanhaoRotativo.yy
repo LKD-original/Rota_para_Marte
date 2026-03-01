@@ -11,8 +11,8 @@
   "name":"oCanhaoRotativo",
   "overriddenProperties":[],
   "parent":{
-    "name":"PowerUps",
-    "path":"folders/Objects/Fase/Aliados/PowerUps.yy",
+    "name":"Canhões",
+    "path":"folders/Objects/Fase/Aliados/Canhões.yy",
   },
   "parentObjectId":null,
   "persistent":false,
