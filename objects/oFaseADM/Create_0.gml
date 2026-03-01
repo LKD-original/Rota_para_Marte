@@ -1,6 +1,6 @@
 int_pdr = FPS * 5;//Intervalo padrão entre as gerações
 int_max = FPS * 5;//Intervalo entre as gerações
-int = 0;
+int = int_max;
 inst_det = function( _inst) {};//Detalhes específicos de uma função
 enum GERA
 {

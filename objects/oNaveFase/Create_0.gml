@@ -1,6 +1,6 @@
 diagonal = true;
 movimento = "livre";//livre;grid;
-estado = "normal";//Determina o estado do objeto
+estado = "animacao";//Determina o estado do objeto
 colisores = [oColisaoNave];//Com quem o objeto colide
 #region Movimento livre
 
@@ -26,6 +26,8 @@ os_controles();//Criando os controles
 tiro_cadencia_max = FPS / 2.5;//Quantidade de disparos
 tiro_cadencia = 0;
 tiro_spr = 0;//Variável de controle para animação
+canhoes_duplos = false;//Determina quando há os canhões do powerup
+tiro_y_pos =  sprite_get_bbox_top( sNaveParada);
 tiro_adm = function()
 {
 	os_controles()
@@ -38,18 +40,15 @@ tiro_adm = function()
 		_tiro.image_angle = 90;
 		_tiro.speed = 16;
 		#region TIRO EXTRA
-		for (var _i = 0; _i < 4; _i++)
+		if (canhoes_duplos)
 		{
-			if (global.tripulacao[_i][TRIP.poder] == PODERES.atk_duplo)
+			for (var _j = 0; _j < 2; _j++)
 			{
-				for (var _j = 0; _j < 2; _j++)
-				{
-					var _ang = _j ? 15 : -15,
-						_tiro_extra = instance_create_layer( x - sign(_ang) * 12, y - tiro_y_pos + 16, "Disparos", oDisparo);
-					_tiro_extra.direction = 90 + _ang;
-					_tiro_extra.image_angle = 90 + _ang;
-					_tiro_extra.speed = 16;
-				};
+				var _ang = _j ? 15 : -15,
+					_tiro_extra = instance_create_layer( x - sign(_ang) * 12, y - tiro_y_pos + 16, "Disparos", oDisparo);
+				_tiro_extra.direction = 90 + _ang;
+				_tiro_extra.image_angle = 90 + _ang;
+				_tiro_extra.speed = 16;
 			};
 		};
 		#endregion
@@ -59,8 +58,6 @@ tiro_adm = function()
 };
 #endregion
 #region Sistema de dano
-vida_max = 4;//Máximo de vida
-vida = vida_max;
 inv_temp_max = FPS;
 inv_temp = 0;
 dano = function()//Dando dano na nave
@@ -76,10 +73,10 @@ dano = function()//Dando dano na nave
 			}
 			else
 			{
-				vida--;
+				global.nave_vida--;
 			};
 			inv_temp = inv_temp_max;
-			if (vida <= 0)
+			if (global.nave_vida <= 0)
 			{
 				fx_screenshake( 32);
 				estado = "morte";
@@ -173,10 +170,24 @@ sprite_adm = function()//Método para a criação de sprites independentes
 
 };
 #endregion
+#region Chegada
+chegada_temp = FPS;
+#endregion
 maquina_de_estados = function()
 {
 	switch( estado)
 	{
+		case "animacao":
+			velv = lerp( velv, -vel, .1);
+			chegada_temp--;
+			colisores = [];
+			inv_temp = inv_temp_max;
+			if (chegada_temp <= 0) 
+			{
+				colisores = [oColisaoNave];
+				estado = "normal";
+			};
+		break;
 		case "normal":
 			#region Movimento Topdown
 				#region Controles
@@ -319,14 +330,26 @@ y = floor(y / grid) * grid;
 for (var _i = 0; _i < 4; _i++)
 {
 	var _poder = global.tripulacao[_i][TRIP.poder];
+	//Armas
 	if (_poder == PODERES.atk_rotativo)
 	{
 		instance_create_layer( x, y, "Powerups", oCanhaoRotativo);
+	};
+	if (_poder == PODERES.atk_duplo)
+	{
+		canhoes_duplos = true;
 	};
 	if (_poder == PODERES.atk_teleguiado)
 	{
 		instance_create_layer( x, y, "Disparos", oCanhaoTeleguiado);
 	};
+	//Reparação
+	if (_poder == PODERES.rpr_mecanico)
+	{
+		global.nave_vida += 2;
+		instance_create_layer( x, y, "Powerups", oNaveReparo);
+	};
+	//Defesas
 	if (_poder == PODERES.def_extra)
 	{
 		instance_create_layer( x, y, "Powerups", oNaveBlindagem);

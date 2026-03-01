@@ -1,5 +1,5 @@
 randomise();
-global.tripulacao = [ [0, 0, 0, PODERES.def_rotativo, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]];//Tripulantes na nave
+global.tripulacao = [ [0, 0, 0, PODERES.def_rotativo, 0], [0, 0, 0, PODERES.def_espinho, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]];//Tripulantes na nave
 global.identidade = 0;//Identidade única dos tripulantes
 enum TRIP
 {
@@ -10,7 +10,6 @@ enum TRIP
 	humor,
 	total
 };
-
 enum PODERES
 {
 	nenhum,
@@ -33,15 +32,15 @@ global.poder_desc =//Descrição dos poderes
 	"[c_red]canhão rotativo-[/] este tripulante é um [c_yellow]excelente atirador[/] e irá adicionar um canhão que gira [wave]360 graus [].",
 	"[c_red]canhões extras-[/] este tripulante é um [c_yellow]maníaco por armas[/] e irá adicionar [wave]dois canhões[/] extras na nave.",
 	"[c_red]míssel teleguiado-[/] este tripulante é um [c_yellow]caçador nato[/], adicionando um míssel [wave]que persegue os inimigos[/] na nave.",
-	"[c_lime]mecânica-[/] este tripulante é um [c_yellow] mecânico experiente[/] [c_aqua]reparando[/] a nave [wave]após as batalhas[/].",
+	"[c_lime]mecânica-[/] este tripulante é um [c_yellow] mecânico experiente[/] [c_aqua]reparando metade da vida[/] a nave [wave]antes das batalhas[/].",
 	"[c_lime]sucateamento-[/] este tripulante é um habilidoso[c_yellow] reciclador[/], usando as [wave]peças dos inimigos destruídos[/] para [c_aqua]reparar[/] a nave.",
-	"[c_lime]pitstop-[/] este tripulante já [c_yellow]trabalhou em equipes de corridas[/] e consegue [c_aqua]reparar[/] rapidamente a nave [wave]durante a batalha[/].",
+	"[c_lime]pitstop-[/] este tripulante já [c_yellow]trabalhou em equipes de corridas[/] e consegue [c_aqua]reparar[/] rapidamente a nave [wave]se ela ficar parada e sem atirar[/].",
 	"[c_fuchsia]blindagem extra-[/] este tripulante é um [c_yellow]habilidoso metalúrgico[/] e irá [wave]aumentar a vida máxima em 1[/] da nave que se [wave]regenera sozinha[/]",
 	"[c_fuchsia]escudo elétrico-[/] este tripulante é um [c_yellow]eletricista inteligente[/] e irá criar um escudo elétrico que [c_red]dá dano[/] a [wave]inimigos que encostarem[/] nele.",
-	"[c_fuchsia]escudo rotativo-[/] este tripulante é um [c_yellow]explorador espacial experiente[/] e irá levar consigo um escudo que [wave]gira ao redor da nave,[/] a protegendo.",
+	"[c_fuchsia]escudo rotativo-[/] este tripulante é um [c_yellow]explorador espacial experiente[/] e irá levar consigo um escudo que [wave]gira ao redor da nave,[/] a protegendo [wave]de tiros[/].",
 	"[c_orange]resfriamento melhorado-[/] este tripulante é um [c_yellow] engenheiro habilidoso[/] e irá fazer as armas da nave [wave]atirarem mais rápido[/].",
-	"[c_orange]potência extra-[/] este tripulante é um [c_yellow]louco por velocidade[/] e irá [wave]aumentar a velocidade[/] da nave",
-	"[c_orange]teleporte-[/] este tripulante é um[c_yellow] físico renomado[/] e consegue fazer a nave se [wave]teletransportar[/] a curtas distâncias."
+	"[c_orange]motor extra-[/] este tripulante é um [c_yellow]louco por velocidade[/] e irá [wave]aumentar a velocidade[/] da nave",
+	"[c_orange]munição melhor-[/] este tripulante é um[c_yellow] armeiro renomado[/] e irá permitir que os disparos da nave [wave] destruam os disparos inimigos[/]."
 ];
 #region Lista de nomes
 //Masculinos

@@ -1,9 +1,9 @@
 {
   "$GMSprite":"v2",
   "%Name":"sEscudoRotativo",
-  "bboxMode":0,
+  "bboxMode":2,
   "bbox_bottom":71,
-  "bbox_left":0,
+  "bbox_left":12,
   "bbox_right":35,
   "bbox_top":0,
   "collisionKind":5,

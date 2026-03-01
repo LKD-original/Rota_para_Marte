@@ -7,15 +7,12 @@ gpu_set_tex_filter( _ant_ser);
 #region Canhão
 draw_sprite_ext( sprites_totais[ID_SPRITE.canhao], sprites_frame[ID_SPRITE.canhao], _can_x, _can_y, image_xscale, image_yscale, _can_ang, c_white, sprite_alpha);
 //Desenhando os canhões extras
-for (var _i = 0; _i < 4; _i++)
+if (canhoes_duplos)
 {
-	if (global.tripulacao[_i][TRIP.poder] == PODERES.atk_duplo)
+	for (var _j = 0; _j < 2; _j++)
 	{
-		for (var _j = 0; _j < 2; _j++)
-		{
-			var _ang = _j ? 15 : -15;
-			draw_sprite_ext( sprites_totais[ID_SPRITE.canhao], sprites_frame[ID_SPRITE.canhao], _can_x - sign(_ang) * 12, _can_y + 16, image_xscale, image_yscale, _can_ang + _ang, c_white, sprite_alpha);
-		};
+		var _ang = _j ? 15 : -15;
+		draw_sprite_ext( sprites_totais[ID_SPRITE.canhao], sprites_frame[ID_SPRITE.canhao], _can_x - sign(_ang) * 12, _can_y + 16, image_xscale, image_yscale, _can_ang + _ang, c_white, sprite_alpha);
 	};
 };
 #endregion
