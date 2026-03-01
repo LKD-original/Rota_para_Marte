@@ -35,6 +35,7 @@ gera_tipo = 0;
 obj_gera = [];//Objetos a gerar
 ult_gera = [ 0, 0, 0, 0, 0];//Últimos 3 objetos (evita repetição)
 fase_lim = [0, 0];//Determina os limites da geração de acordo com o tipo de fase
+//global.fase_tipo = FASE.asteroide_grande;
 adm_de_geracao = function()
 {
 	#region FASE
@@ -48,10 +49,10 @@ adm_de_geracao = function()
 	gera_tipo = irandom_range( fase_lim[0], fase_lim[1]);
 	if (fase_lim[0] != 0 or fase_lim[1] != 0)
 	{
-		while(array_contains( ult_gera, gera_tipo))//Diminuindo a repetição
+		/*while(array_contains( ult_gera, gera_tipo))//Diminuindo a repetição
 		{
 			gera_tipo = irandom_range( fase_lim[0], fase_lim[1]);
-		};
+		};*/
 	};
 	array_push( ult_gera, gera_tipo);
 	if (array_length( ult_gera) > 5) array_shift( ult_gera)
@@ -159,7 +160,7 @@ adm_de_geracao = function()
 		break
 		case GERA.asteroide_g_06:
 			obj_gera = [ [ oAsteroideG,448,-64 ],[ oAsteroideG,544,-160 ],[ oAsteroideG,640,-288 ],[ oAsteroideG,736,-160 ],[ oAsteroideG,832,-64 ],[ oAsteroideG,736,-384 ],[ oAsteroideG,832,-480 ],[ oAsteroideG,544,-384 ],[ oAsteroideG,448,-480 ] ];
-			int_max = FPS * 4;
+			int_max = FPS * 5;
 		break;
 		case GERA.asteroide_g_07:
 			obj_gera = [ [ oAsteroideG,448,-64 ],[ oAsteroideG,576,-192 ],[ oAsteroideG,576,-576 ],[ oAsteroideG,448,-192 ],[ oAsteroideG,576,-320 ],[ oAsteroideG,448,-320 ],[ oAsteroideG,448,-448 ],[ oAsteroideG,576,-448 ],[ oAsteroideG,448,-576 ],[ oAsteroideG,704,-448 ],[ oAsteroideG,832,-448 ],[ oAsteroideG,704,-320 ],[ oAsteroideG,704,-576 ],[ oAsteroideG,576,-704 ],[ oAsteroideG,448,-704 ],[ oAsteroideG,448,-832 ] ]
@@ -170,8 +171,27 @@ adm_de_geracao = function()
 			int_max = FPS * 6;
 		break;
 		case GERA.asteroide_g_09:
-			obj_gera = [];
-			int_max = FPS * 6;
+			obj_gera = [ [ oAsteroideG,448,-64 ],[ oAsteroideG,544,-64 ],[ oAsteroideG,832,-64 ],[ oAsteroideG,736,-64 ] ]
+			int_max = FPS * 3;
+			inst_det = function( _inst)
+			{
+				if (_inst.x <= 448)
+				{
+					_inst.dir = 180;
+				}
+				else if (_inst.x <= 544)
+				{
+					_inst.dir = 0;
+				}
+				else if (_inst.x <= 736)
+				{
+					_inst.dir = 180;
+				}
+				else
+				{
+					_inst.dir = 0;
+				};
+			};
 		break;
 		case GERA.asteroide_g_fim:
 			obj_gera = [ [ oAsteroideG,832,-64 ],[ oAsteroideG,704,-192 ],[ oAsteroideG,576,-576 ],[ oAsteroideG,832,-192 ],[ oAsteroideG,576,-320 ],[ oAsteroideG,832,-320 ],[ oAsteroideG,448,-448 ],[ oAsteroideG,576,-448 ],[ oAsteroideG,832,-576 ],[ oAsteroideG,704,-448 ],[ oAsteroideG,832,-448 ],[ oAsteroideG,704,-320 ],[ oAsteroideG,704,-576 ],[ oAsteroideG,704,-704 ],[ oAsteroideG,832,-704 ],[ oAsteroideG,832,-832 ] ];

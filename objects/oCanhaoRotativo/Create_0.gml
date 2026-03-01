@@ -1,0 +1,31 @@
+image_speed = 0;
+alcance = room_height;//Alcance do disparo
+image_angle = 90;//Fazendo ele olhar para cima
+giro_dir = .75 * choose( 1, -1);//Direção que vai girar
+tiro_cadencia_max = FPS;
+tiro_cadencia = tiro_cadencia_max;
+giro_pausa_max = FPS / 5;//Para de girar após atirar
+giro_pausa = 0;
+detectando = function()
+{
+	var _col = collision_line( x, y, x + lengthdir_x( alcance, image_angle), y + lengthdir_y( alcance, image_angle), oInimigoPai, false, true);
+	os_controles();
+	if (tiro_cadencia <= 0 and _col and c_confirmar)
+	{
+		var _dist = 25,//Distância até a boca do cano
+			_tiro = instance_create_layer( x + lengthdir_x(_dist, image_angle), y + lengthdir_y(_dist, image_angle), layer, oDisparo);
+		_tiro.direction = image_angle;
+		_tiro.image_angle = image_angle;
+		_tiro.speed = 16;
+		tiro_cadencia = tiro_cadencia_max;
+		//Giro
+		giro_dir = -giro_dir;
+		giro_pausa = giro_pausa_max;
+	};
+	tiro_cadencia--;
+	if (giro_pausa <= 0)
+	{
+		image_angle += giro_dir;
+	};
+	giro_pausa--;
+};

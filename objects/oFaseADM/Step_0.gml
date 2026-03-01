@@ -6,4 +6,4 @@ if (int <= 0 and oila > 0)
 };
 int--;
 //oila--;
-//if (keyboard_check_pressed( vk_enter)) show_error( global.informacao, false);
+if (keyboard_check_pressed( vk_enter)) show_error( global.informacao, false);

@@ -34,6 +34,8 @@ mover = function()
 	if (delay_pers <= 0)
 	{
 		pers_x = oNaveFase.x;
+		//Dando imprecisão
+		pers_x += irandom(60) * choose(1, -1)
 		delay_pers = delay_pers_max;
 	};
 	var _dist = point_distance( x, 0, pers_x, 0),
@@ -43,5 +45,6 @@ mover = function()
 	delay_pers--;
 	velh = lerp( velh, lengthdir_x( _velh, _dir), .25);
 	velv = vel + vel_map;
+	if (place_meeting( x + velh, y, oInimigoCacador)) velh = -velh;
 	if (y - sprite_height > room_height) instance_destroy();
 };

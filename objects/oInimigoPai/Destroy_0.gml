@@ -1,0 +1,1 @@
+//show_message( object_get_name( object_index));

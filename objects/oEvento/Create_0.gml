@@ -422,7 +422,7 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 					
 					var _desc = est_tripulantes[_i][TRIP.poder];
 					est_desc = _desc;
-					est_desc_extra = "[c_aqua]Habilidade de " + est_tripulantes[_i][TRIP.nome] + ": ";
+					est_desc_extra = "(-1 moral geral) [c_aqua]" + est_tripulantes[_i][TRIP.nome] + ": ";
 				};
 			};
 		};
