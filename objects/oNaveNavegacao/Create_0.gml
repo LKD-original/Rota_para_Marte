@@ -1,3 +1,4 @@
+
 diagonal = true;
 movimento = "grid";//livre;grid;
 estado = "normal";//Determina o estado do objeto
@@ -20,7 +21,7 @@ v_grid = 0;
 x_grid = (x div grid) * grid;
 y_grid = (y div grid) * grid;
 #endregion
-colisao_simples_cria(1);//Criando as variáveis de movimento
+colisao_simples_cria(2);//Criando as variáveis de movimento
 os_controles();//Criando os controles
 alvo = oEvento;//Quem a nave vai perseguir
 nave_ang = 0;//Direção atual da nave
@@ -178,6 +179,9 @@ maquina_de_estados = function()
 		break;
 	};
 };
+//Posicionando o jogador na última posição
+x = global.pos[0];
+y = global.pos[1];
 //Posicionando o jogador no grid
 x = floor(x / grid) * grid;
 y = floor(y / grid) * grid;

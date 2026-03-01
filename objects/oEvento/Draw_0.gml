@@ -206,4 +206,3 @@ if (tem_estacao)
 	_txt_desc.wrap(_desc_w - _desc_marg * 2);
 	_txt_desc.draw( _desc_x + _desc_marg * 1.2, _desc_y + _desc_marg);
 };
-//draw_self();//DEBUG

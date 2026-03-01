@@ -1,3 +1,12 @@
+//Me destruindo se o jogador já passou por mim
+for (var _i = 0; _i < array_length( global.passado[global.nivel]); _i++)
+{
+	if (global.passado[global.nivel][_i] == id)
+	{
+		instance_destroy();
+		exit;
+	};
+};
 #region Caixa de texto
 tem_texto = false;//Determina se é para ativar ou não o sistema de texto
 #region Pegando informações da GUI (SE ALTERAR NA GUI, LEMBRE DE ALTERAR AQUI)
