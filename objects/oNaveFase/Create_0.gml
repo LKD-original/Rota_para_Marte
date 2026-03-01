@@ -335,4 +335,8 @@ for (var _i = 0; _i < 4; _i++)
 	{
 		instance_create_layer( x, y, "Disparos", oNaveEspinho);
 	};
+	if (_poder == PODERES.def_rotativo)
+	{
+		instance_create_layer( x, y, "Disparos", oNaveEscudoRotativo);
+	};
 };
