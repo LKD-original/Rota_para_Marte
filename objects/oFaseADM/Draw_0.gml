@@ -48,7 +48,7 @@ var _txt = scribble( "Objetivo:");
 	_txt.starting_format("fTextoPdr", c_white);
 	_txt.align( fa_center, fa_top);
 	_txt.draw( global.lados[0] / 2, 20);
-if (fase_obj == 0 or fase_obj == 2)
+if (fase_obj == 0)
 {
 	var _larg = 80,
 		_temp = (fase_tempo_max - fase_tempo) / fase_tempo_max * 100;
@@ -60,10 +60,30 @@ if (fase_obj == 0 or fase_obj == 2)
 };
 if (fase_obj == 1)
 {
-	var _qtd = qtd_inimigos_mortos,
-		_qtd_total = mortos_alvo,
-		_txt2 = scribble( string(_qtd) + "|" + string(_qtd_total) + "\n[c_red]Derrote");
+	var _qtd_total = mortos_alvo, 
+		_qtd = clamp(qtd_inimigos_mortos, 0, _qtd_total),
+		_qtd_cor = _qtd >= _qtd_total ? "[c_lime]" : "[c_yellow]",
+		_txt2 = scribble( _qtd_cor + string(_qtd) + "[/]|[c_green]" + string(_qtd_total) + "\n[c_red]Derrote");
 	_txt2.starting_format("fTextoPdr", c_white);
 	_txt2.align( fa_center, fa_top);
 	_txt2.draw( global.lados[0] / 2, 50);
+};
+if (fase_obj == 2)
+{
+	//Sobreviva
+	var _larg = 80,
+		_temp = (fase_tempo_max - fase_tempo) / fase_tempo_max * 100;
+	draw_healthbar( global.lados[0] / 2 - _larg, 50, global.lados[0] / 2 + _larg, 70, _temp, c_black, c_green, c_lime, 0, true, false);
+	var _txt2 = scribble( "[c_green]Sobreviva");
+	_txt2.starting_format("fTextoPdr", c_white);
+	_txt2.align( fa_center, fa_top);
+	_txt2.draw( global.lados[0] / 2, 70);
+	//Derrote
+	var _qtd_total = mortos_alvo, 
+		_qtd = clamp(qtd_inimigos_mortos, 0, _qtd_total),
+		_qtd_cor = _qtd >= _qtd_total ? "[c_lime]" : "[c_yellow]",
+		_txt3 = scribble( "OU\n" + _qtd_cor + string(_qtd) + "[/]|[c_green]" + string(_qtd_total) + "\n[c_red]Derrote");
+	_txt3.starting_format("fTextoPdr", c_white);
+	_txt3.align( fa_center, fa_top);
+	_txt3.draw( global.lados[0] / 2, 100);	
 };

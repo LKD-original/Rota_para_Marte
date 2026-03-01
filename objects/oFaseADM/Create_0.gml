@@ -46,9 +46,10 @@ adm_de_geracao = function()
 		{
 			case FASE.asteroide: 
 			fase_lim = [GERA.asteroide_inicio, GERA.asteroide_fim]; 
-			fase_obj = 0; 
-			fase_tempo_max = FPS * 30;
-			fase_tempo = fase_tempo_max;
+			fase_obj = 2;
+			mortos_alvo = 30;
+			//fase_tempo_max = FPS * 30;
+			//fase_tempo = fase_tempo_max;
 			break;
 			case FASE.asteroide_grande: fase_lim = [GERA.asteroide_g_inicio, GERA.asteroide_g_fim]; fase_obj = 0; break;
 		};

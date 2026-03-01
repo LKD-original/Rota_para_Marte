@@ -11,9 +11,12 @@ switch(fase_obj)
 		fase_tempo--;
 		if (fase_tempo <= 0) obj_concluido = true;
 	break;
-	case 1: 
+	case 1:
+		if (qtd_inimigos_mortos >= mortos_alvo)	obj_concluido = true;
 	break;
 	case 2:
+		fase_tempo--;
+		if (fase_tempo <= 0 or qtd_inimigos_mortos >= mortos_alvo) obj_concluido = true;
 	break
 };
 if (obj_concluido and !instance_exists( oInimigoPai))

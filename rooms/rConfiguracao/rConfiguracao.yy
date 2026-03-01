@@ -10,6 +10,8 @@
     {"name":"inst_6903599C1","path":"rooms/rConfiguracao/rConfiguracao.yy",},
     {"name":"inst_A63C889_1","path":"rooms/rConfiguracao/rConfiguracao.yy",},
     {"name":"inst_5F95D9B9","path":"rooms/rConfiguracao/rConfiguracao.yy",},
+    {"name":"inst_4E900E12","path":"rooms/rConfiguracao/rConfiguracao.yy",},
+    {"name":"inst_5438DDB4","path":"rooms/rConfiguracao/rConfiguracao.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -21,12 +23,17 @@
     {"$GMRInstanceLayer":"","%Name":"Botoes","depth":300,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_3F2F8A00_1","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_3F2F8A00_1","objectId":{"name":"oBotaoMenu","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oBotaoMenu","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"propertyId":{"name":"texto","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"\"Voltar\"",},
-          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":3.25,"scaleY":1.5,"x":640.0,"y":576.0,},
-        {"$GMRInstance":"v4","%Name":"inst_6903599C1","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6903599C1","objectId":{"name":"oBotaoMenu","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":3.25,"scaleY":1.5,"x":640.0,"y":448.0,},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":3.25,"scaleY":1.5,"x":640.0,"y":608.0,},
+        {"$GMRInstance":"v4","%Name":"inst_6903599C1","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6903599C1","objectId":{"name":"oBotaoMenu","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":3.25,"scaleY":1.5,"x":640.0,"y":480.0,},
         {"$GMRInstance":"v4","%Name":"inst_A63C889_1","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_A63C889_1","objectId":{"name":"oBotaoMenu","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"properties":[
-            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oBotaoMenu","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"propertyId":{"name":"texto","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"\"Iniciar\"",},
-            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oBotaoMenu","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"propertyId":{"name":"delay_max","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"30",},
-          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":3.25,"scaleY":1.5,"x":640.0,"y":320.0,},
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oBotaoMenu","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"propertyId":{"name":"texto","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"\"Volume: 0%\"",},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":3.25,"scaleY":1.5,"x":640.0,"y":352.0,},
+        {"$GMRInstance":"v4","%Name":"inst_4E900E12","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_4E900E12","objectId":{"name":"oBotaoMenu","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"properties":[
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oBotaoMenu","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"propertyId":{"name":"texto","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"\"Modo difícil (incompleto)\"",},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":3.25,"scaleY":1.5,"x":640.0,"y":224.0,},
+        {"$GMRInstance":"v4","%Name":"inst_5438DDB4","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_5438DDB4","objectId":{"name":"oBotaoMenu","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"properties":[
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oBotaoMenu","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"propertyId":{"name":"texto","path":"objects/oBotaoMenu/oBotaoMenu.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"\"Créditos\"",},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":3.25,"scaleY":1.5,"x":640.0,"y":96.0,},
       ],"layers":[],"name":"Botoes","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRAssetLayer":"","%Name":"Titulo","assets":[
         {"$GMRSpriteGraphic":"v1","%Name":"graphic_6B6D24C5","animationSpeed":1.0,"colour":4294967295,"frozen":false,"headPosition":0.0,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"name":"graphic_6B6D24C5","resourceType":"GMRSpriteGraphic","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"spriteId":{"name":"bulkhead_walls_pipes","path":"sprites/bulkhead_walls_pipes/bulkhead_walls_pipes.yy",},"x":0.0,"y":480.0,},
