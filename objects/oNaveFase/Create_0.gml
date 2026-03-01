@@ -349,6 +349,14 @@ for (var _i = 0; _i < 4; _i++)
 		global.nave_vida += 2;
 		instance_create_layer( x, y, "Powerups", oNaveReparo);
 	};
+	if (_poder == PODERES.rpr_pitstop)
+	{
+		instance_create_layer( x, y, "Powerups", oNavePitstop);
+	};
+	if (_poder == PODERES.rpr_drenador)
+	{
+		instance_create_layer( x, y, "Disparos", oNaveSucata);
+	};
 	//Defesas
 	if (_poder == PODERES.def_extra)
 	{

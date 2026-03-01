@@ -35,7 +35,7 @@ gera_tipo = 0;
 obj_gera = [];//Objetos a gerar
 ult_gera = [ 0, 0, 0, 0, 0];//Últimos 3 objetos (evita repetição)
 fase_lim = [0, 0];//Determina os limites da geração de acordo com o tipo de fase
-//global.fase_tipo = FASE.asteroide_grande;
+global.fase_tipo = FASE.asteroide;
 adm_de_geracao = function()
 {
 	#region FASE
@@ -68,47 +68,47 @@ adm_de_geracao = function()
 		#region Asteroides
 		case GERA.asteroide_inicio:
 			obj_gera = [ [ oAsteroideM,448,-32 ] ];
-			int_max = FPS * 1;
+			int_max = FPS * 2;
 		break;
 		case GERA.asteroide_01:
 			obj_gera = [ [ oAsteroideM,448,-32 ],[ oAsteroideM,544,-32 ],[ oAsteroideM,640,-32 ],[ oAsteroideM,832,-224 ],[ oAsteroideM,736,-224 ],[ oAsteroideM,640,-224 ],[ oAsteroideM,448,-480 ],[ oAsteroideM,544,-480 ],[ oAsteroideM,832,-480 ],[ oAsteroideM,736,-480 ],[ oAsteroideM,640,-704 ],[ oAsteroideM,544,-704 ],[ oAsteroideM,736,-704 ],[ oAsteroideM,832,-704 ] ];
-			int_max = FPS * 4;
+			int_max = FPS * 5;
 		break;
 		case GERA.asteroide_02:
 			obj_gera = [ [ oAsteroideM,544,-32 ] ];
-			int_max = FPS * 1;
+			int_max = FPS * 2;
 		break;
 		case GERA.asteroide_03:
 			obj_gera = [ [ oAsteroideM,640,-32 ] ];
-			int_max = FPS * 1;
+			int_max = FPS * 2;
 		break;
 		case GERA.asteroide_04:
 			obj_gera = [ [ oAsteroideM,736,-32 ] ];
-			int_max = FPS * 1;
+			int_max = FPS * 2;
 		break;
 		case GERA.asteroide_05:
 			obj_gera = [ [ oAsteroideM,832,-32 ] ];
-			int_max = FPS * 1;
+			int_max = FPS * 2;
 		break
 		case GERA.asteroide_06:
 			obj_gera = [ [ oAsteroideM,448,-96 ],[ oAsteroideM,544,-96 ],[ oAsteroideM,832,-96 ],[ oAsteroideM,736,-96 ],[ oAsteroideM,640,-352 ] ]
-			int_max = FPS * 3;
+			int_max = FPS * 4;
 		break;
 		case GERA.asteroide_07:
 			obj_gera = [ [ oAsteroideM,448,-352 ],[ oAsteroideM,544,-288 ],[ oAsteroideM,832,-96 ],[ oAsteroideM,736,-160 ],[ oAsteroideM,640,-224 ] ];
-			int_max = FPS * 2;
+			int_max = FPS * 3;
 		break;
 		case GERA.asteroide_08:
 			obj_gera = [ [ oAsteroideM,448,-96 ],[ oAsteroideM,544,-160 ],[ oAsteroideM,832,-352 ],[ oAsteroideM,736,-288 ],[ oAsteroideM,640,-224 ] ]
-			int_max = FPS * 2;
+			int_max = FPS * 3;
 		break;
 		case GERA.asteroide_09:
 			obj_gera = [ [ oAsteroideM,544,-96 ],[ oAsteroideM,544,-192 ],[ oAsteroideM,832,-96 ],[ oAsteroideM,736,-192 ],[ oAsteroideM,736,-96 ],[ oAsteroideM,832,-192 ],[ oAsteroideM,448,-96 ],[ oAsteroideM,448,-192 ],[ oAsteroideM,544,-288 ],[ oAsteroideM,736,-288 ],[ oAsteroideM,736,-384 ],[ oAsteroideM,832,-288 ],[ oAsteroideM,832,-384 ],[ oAsteroideM,544,-384 ],[ oAsteroideM,448,-288 ],[ oAsteroideM,448,-384 ] ]
-			int_max = FPS * 3;
+			int_max = FPS * 4;
 		break;
 		case GERA.asteroide_fim:
 			obj_gera = [ [ oAsteroideM,640,-96 ],[ oAsteroideM,640,-192 ],[ oAsteroideM,640,-288 ],[ oAsteroideM,640,-384 ],[ oAsteroideM,736,-192 ],[ oAsteroideM,544,-192 ],[ oAsteroideM,544,-288 ],[ oAsteroideM,544,-384 ],[ oAsteroideM,736,-288 ],[ oAsteroideM,736,-384 ],[ oAsteroideM,832,-384 ],[ oAsteroideM,448,-384 ] ];
-			int_max = FPS * 3.5;
+			int_max = FPS * 4.5;
 		break;
 		#endregion
 		#region Asteroide grande
@@ -210,4 +210,5 @@ gera_inimigo = function()
 	};
 };
 adm_de_geracao();
-oila = FPS * 40;
+//Progressão de fase
+qtd_inimigos_mortos = 0;//Quantidade de inimigos mortos na sala
