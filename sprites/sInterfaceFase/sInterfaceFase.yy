@@ -45,8 +45,8 @@
   },
   "origin":0,
   "parent":{
-    "name":"Aliados",
-    "path":"folders/Sprites/Fase/Aliados.yy",
+    "name":"Interface",
+    "path":"folders/Sprites/Fase/Interface.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

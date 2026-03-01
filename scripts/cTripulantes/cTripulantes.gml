@@ -1,5 +1,5 @@
 randomise();
-global.tripulacao = [ [0, 0, 0, 1, 0], [0, 0, 0, 2, 0], [0, 0, 0, 3, 0], [0, 0, 0, 0, 0]];//Tripulantes na nave
+global.tripulacao = [ [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]];//Tripulantes na nave
 global.identidade = 0;//Identidade única dos tripulantes
 enum TRIP
 {

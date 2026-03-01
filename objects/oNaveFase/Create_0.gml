@@ -45,7 +45,7 @@ tiro_adm = function()
 				for (var _j = 0; _j < 2; _j++)
 				{
 					var _ang = _j ? 15 : -15,
-						_tiro_extra = instance_create_layer( x - sign(_ang) * 12, y - tiro_y_pos + 16, layer, oDisparo);
+						_tiro_extra = instance_create_layer( x - sign(_ang) * 12, y - tiro_y_pos + 16, "Disparos", oDisparo);
 					_tiro_extra.direction = 90 + _ang;
 					_tiro_extra.image_angle = 90 + _ang;
 					_tiro_extra.speed = 16;
@@ -70,7 +70,14 @@ dano = function()//Dando dano na nave
 		if (inv_temp <= 0)
 		{
 			fx_screenshake( 8);
-			vida--;
+			if (instance_exists( oNaveBlindagem)) //Sendo protegido pela blindagem
+			{
+				instance_destroy( oNaveBlindagem);
+			}
+			else
+			{
+				vida--;
+			};
 			inv_temp = inv_temp_max;
 			if (vida <= 0)
 			{

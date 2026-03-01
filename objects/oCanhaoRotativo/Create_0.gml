@@ -14,7 +14,7 @@ detectando = function()
 	if (tiro_cadencia <= 0 and _col and c_confirmar)
 	{
 		var _dist = 25,//Distância até a boca do cano
-			_tiro = instance_create_layer( x + lengthdir_x(_dist, image_angle), y + lengthdir_y(_dist, image_angle), layer, oDisparo);
+			_tiro = instance_create_layer( x + lengthdir_x(_dist, image_angle), y + lengthdir_y(_dist, image_angle), "Disparos", oDisparo);
 		_tiro.direction = image_angle;
 		_tiro.image_angle = image_angle;
 		_tiro.speed = 16;
