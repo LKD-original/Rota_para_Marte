@@ -2,8 +2,10 @@ textos = [["Os tripulantes estão decidindo qual é o melhor horário para ficar
 acao_a = function()
 {
 	texto_atual++;
+	global.nivel = 2;
 };
 acao_b = function()
 {
 	texto_atual++;
+	global.nivel = 2;
 };

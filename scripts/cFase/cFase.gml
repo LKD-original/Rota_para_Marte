@@ -12,7 +12,7 @@ enum FASE
 	perseguicao
 };
 //Funções de save
-global.nivel = 1;//Determina o nivel do jogador no mapa global(Spawna na estação)
+global.nivel = 0;//Determina o nivel do jogador no mapa global(Spawna na estação)
 global.pos = [ 96, 608]//Últimas posições da nave no mapa mundi
 global.pos_respawn = [[ 96, 608]];//Posições para renascer
 global.passado = [[],[]];//Últimas fases passadas, ajustada pelo nivel
