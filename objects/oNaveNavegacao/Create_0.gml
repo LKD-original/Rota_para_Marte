@@ -179,8 +179,8 @@ maquina_de_estados = function()
 	};
 };
 //Posicionando o jogador na última posição
-//x = global.pos[0];
-//y = global.pos[1];
+x = global.pos[0];
+y = global.pos[1];
 //Posicionando o jogador no grid
 x = floor(x / grid) * grid;
 y = floor(y / grid) * grid;

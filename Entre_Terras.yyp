@@ -198,7 +198,6 @@
     {"id":{"name":"oTopDown","path":"objects/oTopDown/oTopDown.yy",},},
     {"id":{"name":"oTransicao","path":"objects/oTransicao/oTransicao.yy",},},
     {"id":{"name":"rConfiguracao","path":"rooms/rConfiguracao/rConfiguracao.yy",},},
-    {"id":{"name":"rCreditos","path":"rooms/rCreditos/rCreditos.yy",},},
     {"id":{"name":"rMenu","path":"rooms/rMenu/rMenu.yy",},},
     {"id":{"name":"rNavegacao","path":"rooms/rNavegacao/rNavegacao.yy",},},
     {"id":{"name":"rNavinha","path":"rooms/rNavinha/rNavinha.yy",},},
@@ -430,7 +429,6 @@
     {"roomId":{"name":"rNavinha","path":"rooms/rNavinha/rNavinha.yy",},},
     {"roomId":{"name":"rMenu","path":"rooms/rMenu/rMenu.yy",},},
     {"roomId":{"name":"rConfiguracao","path":"rooms/rConfiguracao/rConfiguracao.yy",},},
-    {"roomId":{"name":"rCreditos","path":"rooms/rCreditos/rCreditos.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[
