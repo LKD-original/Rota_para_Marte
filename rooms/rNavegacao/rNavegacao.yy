@@ -1,7 +1,7 @@
 {
   "$GMRoom":"v1",
   "%Name":"rNavegacao",
-  "creationCodeFile":"",
+  "creationCodeFile":"rooms/rNavegacao/RoomCreationCode.gml",
   "inheritCode":false,
   "inheritCreationOrder":false,
   "inheritLayers":false,
@@ -74,9 +74,9 @@
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oEvento","path":"objects/oEvento/oEvento.yy",},"propertyId":{"name":"atalho","path":"objects/oEvento/oEvento.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"False",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":672.0,"y":160.0,},
         {"$GMRInstance":"v4","%Name":"inst_78500430","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_78500430","objectId":{"name":"oEvento","path":"objects/oEvento/oEvento.yy",},"properties":[
-            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oEvento","path":"objects/oEvento/oEvento.yy",},"propertyId":{"name":"atalho","path":"objects/oEvento/oEvento.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"False",},
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oEvento","path":"objects/oEvento/oEvento.yy",},"propertyId":{"name":"atalho","path":"objects/oEvento/oEvento.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"True",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":768.0,"y":160.0,},
-        {"$GMRInstance":"v4","%Name":"inst_6152A00","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6152A00","objectId":{"name":"oEvento","path":"objects/oEvento/oEvento.yy",},"properties":[
+        {"$GMRInstance":"v4","%Name":"inst_6152A00","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6152A00","objectId":{"name":"oEvento","path":"objects/oEvento/oEvento.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oEvento","path":"objects/oEvento/oEvento.yy",},"propertyId":{"name":"atalho","path":"objects/oEvento/oEvento.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"False",},
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oEvento","path":"objects/oEvento/oEvento.yy",},"propertyId":{"name":"estacao","path":"objects/oEvento/oEvento.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"True",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":864.0,"y":160.0,},
