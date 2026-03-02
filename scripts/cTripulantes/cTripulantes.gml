@@ -32,7 +32,7 @@ global.poder_desc =//Descrição dos poderes
 	"[c_red]canhão rotativo-[/] este tripulante é um [c_yellow]excelente atirador[/] e irá adicionar um canhão que gira [wave]360 graus [].",
 	"[c_red]canhões extras-[/] este tripulante é um [c_yellow]maníaco por armas[/] e irá adicionar [wave]dois canhões[/] extras na nave.",
 	"[c_red]míssel teleguiado-[/] este tripulante é um [c_yellow]caçador nato[/], adicionando um míssel [wave]que persegue os inimigos[/] na nave.",
-	"[c_lime]mecânica-[/] este tripulante é um [c_yellow] mecânico experiente[/] [c_aqua]reparando metade da vida[/] a nave [wave]antes das batalhas[/].",
+	"[c_lime]mecânica-[/] este tripulante é um [c_yellow] mecânico experiente[/] [c_aqua]reparando metade da vida[/] da nave [wave]antes das batalhas[/].",
 	"[c_lime]sucateamento-[/] este tripulante é um habilidoso[c_yellow] reciclador[/], usando as [wave]peças dos inimigos destruídos[/] para [c_aqua]reparar[/] a nave.",
 	"[c_lime]pitstop-[/] este tripulante já [c_yellow]trabalhou em equipes de corridas[/] e consegue [c_aqua]reparar[/] rapidamente a nave [wave]se ela ficar parada e sem atirar[/].",
 	"[c_fuchsia]blindagem extra-[/] este tripulante é um [c_yellow]habilidoso metalúrgico[/] e irá [wave]aumentar a vida máxima em 1[/] da nave que se [wave]regenera sozinha[/]",

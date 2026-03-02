@@ -12,7 +12,7 @@ detectando = function()
 {
 	var _col = collision_line( x, y, x + lengthdir_x( alcance, image_angle), y + lengthdir_y( alcance, image_angle), oInimigoPai, false, true);
 	os_controles();
-	if (tiro_cadencia <= 0 and _col and c_confirmar)
+	if (tiro_cadencia <= 0 and _col and _col.tem_colisao and c_confirmar)
 	{
 		var _dist = 25,//Distância até a boca do cano
 			_tiro = instance_create_layer( x + lengthdir_x(_dist, image_angle), y + lengthdir_y(_dist, image_angle), "Disparos", oDisparo);

@@ -125,26 +125,32 @@ texto_adm = function()
 	};
 };
 //Cria textos já pronto com o nível de intensidade da briga
-texto_cria_rapido = function()
+trip_qtd = 0;
+trip_det = [[],[],[],[]]
+conta_tripulante = function()
 {
 	//Contando os tripulantes
-	var _qtd = 0,
-		_tripulantes = [[], [], [], []];//0 --- Nome; 1 --- Id
+	trip_qtd = 0;
+	trip_det = [[], [], [], []];//0 --- Nome; 1 --- Id
 	for (var _i = 0; _i < 4; _i++)
 	{
 		if (global.tripulacao[_i][0] != 0) 
 		{
-			array_push(_tripulantes[_qtd], global.tripulacao[_i][TRIP.nome], global.tripulacao[_i][TRIP.identidade], global.tripulacao[_i][TRIP.humor]);
-			array_shuffle( _tripulantes);
-			_qtd++;
+			array_push(trip_det[trip_qtd], global.tripulacao[_i][TRIP.nome], global.tripulacao[_i][TRIP.identidade], global.tripulacao[_i][TRIP.humor]);
+			array_shuffle( trip_det);
+			trip_qtd++;
 		};
 	};
-	_qtd = clamp( _qtd, 0, 2);
+	trip_qtd = clamp( trip_qtd, 0, 2);
+};
+texto_cria_rapido = function()
+{
+	
 	//Definindo os textos
-	switch( _qtd)
+	switch( trip_qtd)
 	{
 		case 1:
-			var _trip_nome = "[c_yellow]" + _tripulantes[0][0] + "[/]",
+			var _trip_nome = "[c_yellow]" + trip_det[0][0] + "[/]",
 				_txt = [ [_trip_nome + " está se setindo só.", "Prosseguir."],
 						 ////////////////////////////////////////////////////////////////////
 						 [_trip_nome + " sente falta de outras pessoas.", "Prosseguir."],
@@ -153,7 +159,7 @@ texto_cria_rapido = function()
 				_txt2 = [_trip_nome + "[c_red] perdeu 1 [/]de moral.", "Ok"],
 				_ind = irandom(array_length( _txt) - 1);
 		textos = [ _txt[_ind], _txt2];
-		tripulacao = _tripulantes[0][1]
+		tripulacao = _trip_det[0][1]
 		acao_a = function()
 		{
 			//Identificando o tripulante
@@ -172,8 +178,8 @@ texto_cria_rapido = function()
 		};
 		break;
 		case 2:
-			var _pers_1 = "[c_yellow]" + _tripulantes[0][0] + "[/]",
-				_pers_2 = "[c_yellow]" + _tripulantes[1][0] + "[/]",
+			var _pers_1 = "[c_yellow]" + _trip_det[0][0] + "[/]",
+				_pers_2 = "[c_yellow]" + _trip_det[1][0] + "[/]",
 				_briga = "[wave][c_orange]Desentendimento: [/]",
 				_txt = [ [ _briga +  _pers_1 + " disse que o correto é biscoito, mas " + _pers_2 + " disse que o certo é bolacha.", "Bolacha!", "Biscoito!"],
 						 //////////////////////////////////////////////////////////////////////////////////////
@@ -184,7 +190,7 @@ texto_cria_rapido = function()
 				_txt3 = [_pers_1 + " [c_aqua]ganhou 1[/] de moral, mas " + _pers_2 + "[c_red] perdeu 1[/] de moral.", "Ok"],
 				_ind = irandom(2)
 				textos = [_txt[irandom(2)], _txt2, _txt3];
-				tripulacao = [ _tripulantes[0][1],  _tripulantes[1][1]]
+				tripulacao = [ _trip_det[0][1],  trip_det[1][1]]
 				acao_a = function()
 				{
 					if  (texto_atual <= 0)
@@ -561,5 +567,19 @@ estacao_adm = function()//USANDO INFORMAÇÕES DA GUI
 			};
 		}
 };
-if (estacao) array_push(global.pos_respawn, [x, y])
+if (estacao) 
+{
+	var _estou_la = false;
+	for (var _i = 0; _i < array_length(global.pos_respawn); _i++)
+	{
+		if (global.pos_respawn[_i][0] == x and global.pos_respawn[_i][1] == y)
+		{
+			_estou_la = true;
+		};
+	};
+	if (!_estou_la)	array_push(global.pos_respawn, [x, y])
+};
+func_est = function()
+{
+};
 #endregion

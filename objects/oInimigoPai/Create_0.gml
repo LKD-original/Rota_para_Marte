@@ -1,4 +1,4 @@
-array_push( global.informacao, [object_get_name(object_index), x, y]);
+if (object_index != oInimigoDisparo) array_push( global.informacao, [object_get_name(object_index), x, y]);
 diagonal = true;
 movimento = "livre";//livre;grid;
 estado = "";//Determina o estado do objeto

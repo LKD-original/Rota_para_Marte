@@ -179,6 +179,7 @@ maquina_de_estados = function()
 	switch( estado)
 	{
 		case "animacao":
+			velh = 0;
 			velv = lerp( velv, -vel, .1);
 			chegada_temp--;
 			colisores = [];

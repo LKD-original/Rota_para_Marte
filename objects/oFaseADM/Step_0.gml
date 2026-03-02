@@ -1,7 +1,6 @@
-if (keyboard_check_pressed( vk_enter)) show_error( global.informacao, false);
-fase_tempo = fase_tempo_max;
-qtd_inimigos_mortos = 0;
-exit;
+//if (keyboard_check_pressed( vk_enter)) show_error( global.informacao, false);
+//fase_tempo = fase_tempo_max;
+//qtd_inimigos_mortos = 0;
 if (int <= 0 and !obj_concluido)
 {
 	adm_de_geracao();
@@ -19,6 +18,7 @@ if (global.nave_vida > 0)
 		break;
 		case 1:
 			if (qtd_inimigos_mortos >= mortos_alvo)	obj_concluido = true;
+			if (instance_number( oInimigoPai) > 10) int = int_max;
 		break;
 		case 2:
 			fase_tempo--;
@@ -30,7 +30,7 @@ else
 {
 	fim_de_jogo();
 };
-if (obj_concluido and !instance_exists( oInimigoPai))
+if (obj_concluido)
 {
 	if (oNaveFase.estado != "morte")
 	{
